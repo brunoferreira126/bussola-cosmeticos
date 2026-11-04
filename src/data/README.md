@@ -3,34 +3,43 @@
 Os títulos, preços, descrições e caminhos das imagens ficam nesta pasta para
 que possam ser alterados sem procurar dentro do componente visual.
 
-## Campanha atual: Servir com Direção
+## Campanha atual: Aquecimento Black
 
 **Edite `src/data/servirDirecaoCatalogo.json` para trocar nomes, valores e legendas.**
 Esse é o único catálogo que a página carrega atualmente. As campanhas anteriores
 estão preservadas, mas não são misturadas às novas ofertas.
+
+O Aquecimento Black reaproveita as 54 ofertas de Servir com Direção: nomes,
+preços, condições, fotos, IDs e categorias foram preservados. O nome histórico
+do JSON e os caminhos das fotos permanecem para evitar mover os arquivos.
+A logo atual fica em `public/campanhas/aquecimento-black/logo-aquecimento-black.webp`.
+Os importadores abaixo são históricos: não os rode para trocar apenas o texto
+da campanha, pois as fontes ainda têm a redação anterior.
 
 - `title`, `brand`: nome e marca no card.
 - `price`: preço exibido; `priceValue`: o mesmo valor em centavos.
 - `oldPrice`, `oldPriceValue`: opcionais, somente quando existe preço anterior.
 - `priceNote`: `cada`, `o par` ou vazio.
 - `description`: legenda completa exibida em **Ver detalhes**.
-- `genero`: `feminino`, `masculino` ou `unissex`; o último aparece nas duas abas.
+- `genero`: campo histórico preservado; não divide mais a vitrine.
+- `category`: filtro da vitrine, com perfumes, body splash, kits e acessórios.
 - `profiles`: prioridades do guia: `perfume`, `body-splash`, `presentear`,
   `ate-100`, `condicao-especial` ou `utilidade`.
 - `image`: foto maior; `thumbnail`: miniatura leve; `width` e `height`: dimensões.
 - `numero`: identificador único, inclusive entre as duas seleções.
 
-As duas seleções já têm produtos. Novos registros usam IDs únicos e fotos em
-`public/campanhas/servir-com-direcao/`. Itens compartilhados, como carregador
-portátil e seleção Barbour's, aparecem nas duas abas sem duplicar o cadastro.
+A vitrine começa pela categoria **Todas**, com seis oportunidades variadas.
+Para trocar a ordem inicial, edite os IDs de `DESTAQUES` em `Campanha.jsx`;
+isso não altera nem duplica o cadastro. A busca e a categoria filtram, e o guia
+apenas prioriza as ofertas. Novos registros usam IDs únicos e fotos em
+`public/campanhas/servir-com-direcao/`.
 
 ### Complementos de 26/10/2026
 
 O arquivo `servir com direção/bussola arquivos que faltam.docx` acrescentou
 14 ofertas: som, relógios, mochilas, fones, utilidades e um combo masculino.
-Os 40 registros anteriores permanecem sem alterações. As 13 ofertas de
-acessórios são compartilhadas nas duas abas e aparecem na busca guiada
-**Acessórios e praticidade**; o combo Body Splash + carteira fica em Masculino.
+Os 40 registros anteriores foram mantidos. As 13 ofertas de acessórios estão
+na categoria **Acessórios**; o combo Body Splash + carteira está em **Kits**.
 
 Para importar esse Word, use `scripts/importar-complementos-servir-docx.py`
 (Python e Pillow). Ele só acrescenta o lote de chave

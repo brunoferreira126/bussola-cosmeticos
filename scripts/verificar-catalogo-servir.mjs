@@ -19,6 +19,9 @@ for (const item of products) {
   assert.ok(Number.isSafeInteger(item.priceValue) && item.priceValue > 0, `Preco invalido: ${item.title}`);
   assert.ok(item.price.includes(money(item.priceValue)), `Preco visivel diferente do numerico: ${item.title}`);
   assert.ok(!/[\uFFFD]|\u00c3[\u00a3\u00a7]/u.test(item.description), `Acentos invalidos: ${item.title}`);
+  assert.ok(!/servir com dire[cç][aã]o|servidores públicos/iu.test(
+    [item.summary, item.description, item.alt].join(" "),
+  ), `Texto da campanha anterior: ${item.title}`);
   if (item.oldPriceValue) {
     assert.ok(item.oldPriceValue > item.priceValue, `Desconto invalido: ${item.title}`);
     assert.equal(item.oldPrice, money(item.oldPriceValue));
@@ -49,4 +52,5 @@ assert.equal(additions.find((item) => item.category === "kit").genero, "masculin
 const shared = products.filter((item) => item.genero === "unissex");
 assert.ok(shared.every((item) => item.profiles.includes("utilidade") || item.category === "body-splash"));
 assert.ok(existsSync(path.join(root, "public/marca/logo-bussola.webp")));
+assert.ok(existsSync(path.join(root, "public/campanhas/aquecimento-black/logo-aquecimento-black.webp")));
 console.log(`OK: ${products.length} produtos, precos, textos e imagens conferidos.`);

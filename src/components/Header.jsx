@@ -13,7 +13,7 @@ export default function Header() {
         <nav id="menu-principal" className={`header-nav ${open ? "open" : ""}`}>
            <a href="#campanha" onClick={() => setOpen(false)}>Início</a>
           <a href="#sobre" onClick={() => setOpen(false)}>Sobre</a>
-          <a href="#catalogo-servir-direcao" onClick={() => setOpen(false)}>Produtos</a>
+          <a href="#catalogo-aquecimento-black" onClick={() => setOpen(false)}>Produtos</a>
           <a href="#contato" onClick={() => setOpen(false)}>Contatos</a>
         </nav>
 

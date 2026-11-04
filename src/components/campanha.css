@@ -1,14 +1,15 @@
-/* SERVIR COM DIRECAO
-   Preto e dourado em toda a campanha; fotos originais preservadas.
+/* AQUECIMENTO BLACK
+   Preto, dourado e faixa creme; fotos originais preservadas.
    Estilos isolados das campanhas arquivadas, com dimensoes estaveis. */
 .servir-page {
   /* Paleta centralizada: altere aqui para manter cards e leitura coerentes. */
   --servir-ink: #f3efe7;
   --servir-muted: #b8b6ae;
-  --servir-gold: #dfbc78;
-  --servir-border: #413824;
+  --servir-gold: #ffc653;
+  --servir-border: #4c3b23;
   --servir-surface: #151515;
   --servir-photo: #0c0c0c;
+  --servir-creme: #fff0df;
   background: #090909;
   color: var(--servir-ink);
   color-scheme: dark;
@@ -54,18 +55,18 @@
 .servir-brand {
   align-items: center;
   background: #080808;
-  border-bottom: 1px solid #8b6a32;
+  border-bottom: 1px solid #a97826;
   display: flex;
   flex-direction: column;
   gap: 10px;
   overflow: hidden;
-  padding: 96px 24px 28px;
+  padding: 84px 24px 22px;
   position: relative;
   text-align: center;
 }
 .servir-brand::before,
 .servir-brand::after {
-  border: 1px solid #8f733c;
+  border: 1px solid #a97826;
   border-radius: 50%;
   content: "";
   height: 1000px;
@@ -91,35 +92,39 @@
   max-width: 100%;
   mix-blend-mode: screen;
   position: relative;
-  width: 310px;
+  width: 408px;
   z-index: 1;
-}
-.servir-mensagem {
-  color: #f4f4f1;
-  font-size: 1.65rem;
-  font-weight: 500;
-  line-height: 1.25;
-  position: relative;
-  z-index: 1;
-}
-.servir-mensagem strong {
-  color: #e3c587;
-  font-weight: 700;
 }
 .servir-convite {
-  color: #bdbfb9;
-  font-size: 0.84rem;
+  color: #f3e4cd;
+  font-size: 0.92rem;
   line-height: 1.5;
   max-width: 480px;
   position: relative;
   z-index: 1;
 }
+.servir-hero-cta {
+  align-items: center;
+  background: var(--servir-gold);
+  border-radius: 6px;
+  color: #16110a;
+  display: inline-flex;
+  font-size: 0.88rem;
+  font-weight: 750;
+  gap: 10px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 20px;
+  position: relative;
+  text-decoration: none;
+  z-index: 1;
+}
+.servir-hero-cta:hover {
+  background: #ffda85;
+}
 
-/* minmax(0, ...) impede que nomes ou seletores alarguem a pagina no celular. */
+/* Faixa em largura total; controles e produtos usam o mesmo alinhamento. */
 .servir-catalogo {
-  margin: 0 auto;
-  max-width: 1200px;
-  padding: 34px 24px 48px;
   position: relative;
   scroll-margin-top: 96px;
 }
@@ -128,82 +133,88 @@
   top: 0;
   scroll-margin-top: 96px;
 }
+.servir-conteudo {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding-inline: 24px;
+}
+.servir-vitrine-faixa {
+  background: var(--servir-creme);
+  border-bottom: 2px solid var(--servir-gold);
+  color: #20170f;
+}
 .servir-catalogo-heading {
   align-items: center;
   display: flex;
-  gap: 20px;
+  gap: 16px;
   justify-content: space-between;
-  margin-bottom: 24px;
+  min-height: 94px;
+  padding-block: 16px;
 }
 .servir-eyebrow {
-  color: #c7a96f;
+  color: #80500d;
   display: block;
-  font-size: 0.68rem;
-  font-weight: 650;
-  line-height: 1.5;
-  margin-bottom: 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 4px;
 }
 .servir-catalogo-heading h2 {
-  color: var(--servir-ink);
-  font-size: 1.65rem;
-  line-height: 1.2;
+  font-size: 2.15rem;
+  font-weight: 780;
+  line-height: 1.15;
 }
 .servir-campanha-label {
   align-items: center;
-  color: var(--servir-gold);
+  border-left: 1px solid #c59647;
+  color: #69450f;
   display: flex;
   flex-shrink: 0;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 700;
   gap: 8px;
+  padding-left: 16px;
 }
-.servir-publicos {
-  border-bottom: 1px solid var(--servir-border);
+.servir-catalogo-corpo {
+  padding-block: 20px 48px;
+}
+.servir-categorias {
   display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: 18px;
+  gap: 8px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 12px;
 }
-.servir-publicos button {
+.servir-categorias button {
   align-items: center;
-  background: transparent;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  color: var(--servir-muted);
+  background: var(--servir-surface);
+  border: 1px solid var(--servir-border);
+  border-radius: 6px;
+  color: var(--servir-ink);
   display: flex;
-  gap: 10px;
-  min-height: 58px;
-  padding: 12px 16px;
-  text-align: left;
-  transition:
-    color 160ms,
-    border-color 160ms,
-    background 160ms;
-}
-.servir-publicos button > svg:first-child {
-  font-size: 1.15rem;
-}
-.servir-publicos button span {
-  font-size: 1rem;
+  font-size: 0.86rem;
   font-weight: 650;
+  gap: 8px;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 0;
+  padding: 6px 8px;
+  text-align: center;
+  transition: color 160ms, border-color 160ms, background 160ms;
 }
-.servir-publicos button[aria-pressed="true"] {
-  background: #252116;
-  border-color: var(--servir-gold);
-  color: #f3dfb7;
-}
-.servir-publicos button[aria-pressed="true"] > svg:first-child {
+.servir-categorias svg {
   color: var(--servir-gold);
+  flex-shrink: 0;
 }
-.servir-publicos button:hover {
-  color: #f3dfb7;
+.servir-categorias button:hover {
+  border-color: var(--servir-gold);
 }
-.servir-publico-arrow {
-  font-size: 0.72rem;
-  margin-left: auto;
-  opacity: 0;
+.servir-categorias button[aria-pressed="true"] {
+  background: var(--servir-gold);
+  border-color: var(--servir-gold);
+  color: #16110a;
 }
-.servir-publicos button[aria-pressed="true"] .servir-publico-arrow {
-  opacity: 1;
+.servir-categorias button[aria-pressed="true"] svg {
+  color: inherit;
 }
 .servir-tools {
   display: grid;
@@ -414,7 +425,7 @@
 }
 .servir-whatsapp {
   align-items: center;
-  background: #d9b775;
+  background: var(--servir-gold);
   border-radius: 5px;
   color: #18150f;
   display: flex;
@@ -432,7 +443,7 @@
   font-size: 1.05rem;
 }
 .servir-whatsapp:hover {
-  background: #ecd2a0;
+  background: #ffda85;
 }
 .servir-details {
   align-items: center;
@@ -494,16 +505,6 @@
   margin: 14px auto 24px;
   max-width: 430px;
 }
-.servir-em-breve > svg {
-  color: var(--servir-gold);
-  font-size: 2rem;
-  margin-bottom: 20px;
-}
-.servir-em-breve .servir-whatsapp {
-  margin: auto;
-  max-width: 330px;
-}
-
 /* A historia da campanha pode ser expandida, sem atrasar a compra. */
 .servir-manifesto {
   border-bottom: 1px solid var(--servir-border);
@@ -654,45 +655,55 @@
 @media (max-width: 640px) {
   .servir-brand {
     gap: 9px;
-    padding: 92px 18px 23px;
+    padding: 84px 16px 18px;
   }
   .servir-logo {
-    width: 242px;
-  }
-  .servir-mensagem {
-    font-size: 1.25rem;
+    width: 294px;
   }
   .servir-convite {
     font-size: 0.75rem;
     max-width: 290px;
   }
-  .servir-catalogo {
-    padding: 25px 16px 32px;
+  .servir-catalogo,
+  .servir-anchor {
     scroll-margin-top: 92px;
   }
+  .servir-conteudo {
+    padding-inline: 16px;
+  }
   .servir-catalogo-heading {
-    margin-bottom: 18px;
+    min-height: 78px;
   }
   .servir-eyebrow {
-    font-size: 0.6rem;
+    font-size: 0.64rem;
   }
   .servir-catalogo-heading h2 {
-    font-size: 1.25rem;
+    font-size: 1.52rem;
   }
   .servir-campanha-label {
+    font-size: 0.73rem;
+    padding-left: 10px;
+  }
+  .servir-campanha-label svg {
     display: none;
   }
-  .servir-publicos {
-    gap: 8px;
-    margin-bottom: 14px;
+  .servir-catalogo-corpo {
+    padding-block: 14px 32px;
   }
-  .servir-publicos button {
-    gap: 8px;
-    min-height: 50px;
-    padding: 10px;
+  /* Cinco categorias em duas linhas, sem faixa rolavel escondida. */
+  .servir-categorias {
+    gap: 6px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  .servir-publicos button span {
-    font-size: 0.9rem;
+  .servir-categorias button {
+    font-size: 0.78rem;
+    grid-column: span 2;
+  }
+  .servir-categorias button:nth-child(n+4) {
+    grid-column: span 3;
+  }
+  .servir-categorias svg {
+    display: none;
   }
   .servir-tools {
     gap: 10px;
@@ -770,11 +781,8 @@
   .servir-price strong {
     font-size: 1rem;
   }
-  .servir-publicos button {
-    padding-inline: 8px;
-  }
-  .servir-eyebrow {
-    font-size: 0.56rem;
+  .servir-catalogo-heading h2 {
+    font-size: 1.42rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -782,7 +790,7 @@
     animation: none;
   }
   .servir-product,
-  .servir-publicos button,
+  .servir-categorias button,
   .servir-details svg {
     transition: none;
   }

@@ -4,34 +4,37 @@ import {
   FaChevronDown,
   FaCompass,
   FaExpand,
-  FaMars,
+  FaGift,
+  FaHeadphones,
   FaSearch,
   FaTimes,
   FaUndo,
-  FaVenus,
+  FaSprayCan,
+  FaThLarge,
+  FaTint,
   FaWhatsapp,
 } from "react-icons/fa";
 import produtos from "../data/servirDirecaoCatalogo.json";
 import "./campanha.css";
 
-// CAMPANHA ATIVA: SERVIR COM DIRECAO.
-// Nomes, precos, legendas, genero e fotos: src/data/servirDirecaoCatalogo.json.
-// Genero: "feminino", "masculino" ou "unissex" (compartilhado nas duas abas).
-// Nenhum produto ou preco das campanhas anteriores e reaproveitado.
+// CAMPANHA ATIVA: AQUECIMENTO BLACK.
+// Nomes, precos, legendas e fotos: src/data/servirDirecaoCatalogo.json.
+// O nome historico do arquivo e os caminhos das fotos foram preservados.
+// A vitrine usa categorias; os dados originais dos produtos nao sao alterados.
 const WHATSAPP = "5585984241536";
 const ITENS_POR_PAGINA = 6;
-const PUBLICOS = [
-  {
-    value: "feminino",
-    label: "Feminino",
-    icon: <FaVenus aria-hidden="true" />,
-  },
-  {
-    value: "masculino",
-    label: "Masculino",
-    icon: <FaMars aria-hidden="true" />,
-  },
+const CATEGORIAS = [
+  { value: "todas", label: "Todas", icon: <FaThLarge aria-hidden="true" /> },
+  { value: "perfume", label: "Perfumes", icon: <FaSprayCan aria-hidden="true" /> },
+  { value: "body-splash", label: "Body Splash", icon: <FaTint aria-hidden="true" /> },
+  { value: "kit", label: "Kits", icon: <FaGift aria-hidden="true" /> },
+  { value: "acessorio", label: "Acessórios", icon: <FaHeadphones aria-hidden="true" /> },
 ];
+
+// IDs do catalogo, na ordem da primeira vitrine. Nenhuma oferta e duplicada.
+const DESTAQUES = new Map([34, 24, 41, 19, 43, 46].map((id, ordem) => [id, ordem]));
+const ordemDestaque = (item) => DESTAQUES.get(item.numero) ?? DESTAQUES.size;
+
 const PERFIS = [
   { value: "perfume", label: "Perfumes e fragrâncias" },
   { value: "body-splash", label: "Body Splash" },
@@ -49,14 +52,12 @@ function normalizarBusca(texto = "") {
 }
 
 function linkWhatsApp(produto) {
-  const mensagem = produto
-    ? `Olá! Vim pela campanha Servir com Direção da Bússola e quero saber mais sobre ${produto.title} - ${produto.price}.`
-    : "Olá! Vim pela campanha Servir com Direção e gostaria de conhecer as opções masculinas da Bússola.";
+  const mensagem = `Olá! Vim pelo Aquecimento Black da Bússola e quero saber mais sobre ${produto.title} - ${produto.price}.`;
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
 }
 
 export default function Campanha() {
-  const [publico, setPublico] = useState("feminino");
+  const [categoria, setCategoria] = useState("todas");
   const [busca, setBusca] = useState("");
   const [perfil, setPerfil] = useState("");
   const [limite, setLimite] = useState(ITENS_POR_PAGINA);
@@ -64,38 +65,24 @@ export default function Campanha() {
   const dialogRef = useRef(null);
   const origemDoFoco = useRef(null);
 
-  // Genero e busca filtram. O guia prioriza matches, sem esconder as demais
-  // ofertas da mesma selecao; a ordem do Word e mantida entre equivalentes.
-  const selecao = useMemo(
-    () =>
-      produtos.filter(
-        (item) => item.genero === publico || item.genero === "unissex",
-      ),
-    [publico],
-  );
+  // Categoria e busca filtram. O guia muda a prioridade sem ocultar ofertas.
+  // Empates preservam a curadoria inicial e depois a ordem do catalogo.
   const resultados = useMemo(() => {
     const termo = normalizarBusca(busca.trim());
-    return selecao
-      .filter(
-        (item) =>
-          !termo ||
-          normalizarBusca(
-            [item.title, item.brand, item.summary, item.description].join(" "),
-          ).includes(termo),
+    return produtos
+      .filter((item) =>
+        (categoria === "todas" || item.category === categoria) &&
+        (!termo || normalizarBusca(
+          [item.title, item.brand, item.summary, item.description].join(" "),
+        ).includes(termo)),
       )
       .sort((a, b) => {
         const prioridade = perfil
-          ? Number(Boolean(b.profiles?.includes(perfil))) -
-            Number(Boolean(a.profiles?.includes(perfil)))
+          ? Number(b.profiles.includes(perfil)) - Number(a.profiles.includes(perfil))
           : 0;
-        // Matches do guia primeiro; depois produtos da aba. Linhas e acessorios
-        // compartilhados permanecem acessiveis ao final, sem duplicar ofertas.
-        return (
-          prioridade ||
-          Number(a.genero === "unissex") - Number(b.genero === "unissex")
-        );
+        return prioridade || ordemDestaque(a) - ordemDestaque(b);
       });
-  }, [selecao, busca, perfil]);
+  }, [categoria, busca, perfil]);
 
   // O dialog nativo contem o foco e aceita Escape. O fundo nao rola enquanto
   // ele esta aberto; ao fechar, o foco e devolvido ao card que o abriu.
@@ -112,8 +99,13 @@ export default function Campanha() {
     };
   }, [produtoAberto]);
 
-  function mudarPublico(value) {
-    setPublico(value);
+  function mudarCategoria(value) {
+    setCategoria(value);
+    setLimite(ITENS_POR_PAGINA);
+  }
+
+  function limparFiltros() {
+    setCategoria("todas");
     setBusca("");
     setPerfil("");
     setLimite(ITENS_POR_PAGINA);
@@ -125,291 +117,255 @@ export default function Campanha() {
   }
 
   const visiveis = resultados.slice(0, limite);
+  const tituloResultados = busca.trim()
+    ? "Resultados da busca"
+    : categoria !== "todas"
+      ? CATEGORIAS.find(({ value }) => value === categoria).label
+      : perfil || limite > ITENS_POR_PAGINA
+        ? "Todas as ofertas"
+        : "Em destaque";
 
   return (
     <section className="servir-page" id="campanha">
       {/* Uma unica abertura; nao ha uma vitrine extra antes dos produtos. */}
       <div className="servir-brand">
-        <h1 className="servir-sr-only">Servir com Direção Bússola</h1>
+        <h1 className="servir-sr-only">Aquecimento Black Bússola</h1>
         <img
-          src="/campanhas/servir-com-direcao/logo-servir-direcao.webp"
+          src="/campanhas/aquecimento-black/logo-aquecimento-black.webp"
           className="servir-logo"
-          alt="Servir com Direção"
-          width="1000"
-          height="667"
+          alt="Aquecimento Black: a direção certa das oportunidades"
+          width="1008"
+          height="672"
           fetchPriority="high"
           decoding="async"
         />
-        <p className="servir-mensagem">
-          Quem faz a vida acontecer
-          <br />
-          <strong>merece ser valorizado.</strong>
-        </p>
         <p className="servir-convite">
-          Uma homenagem aos servidores. Uma campanha para todos.
+          Perfumes, presentes e acessórios em condições especiais.
         </p>
+        <a className="servir-hero-cta" href="#catalogo-aquecimento-black">
+          Ver oportunidades <FaArrowRight aria-hidden="true" />
+        </a>
       </div>
 
-      <div className="servir-catalogo" id="catalogo-servir-direcao">
-        {/* Links compartilhados da campanha antiga continuam chegando a vitrine. */}
+      <div className="servir-catalogo" id="catalogo-aquecimento-black">
+        {/* Links ja compartilhados continuam chegando ao mesmo catalogo. */}
+        <span id="catalogo-servir-direcao" className="servir-anchor" aria-hidden="true" />
         <span
           id="catalogo-rota-alegria"
           className="servir-anchor"
           aria-hidden="true"
         />
-        <div className="servir-catalogo-heading">
-          <div>
-            <span className="servir-eyebrow">
-              ESCOLHAS REAIS. CUIDADAS PELA BÚSSOLA.
+        <div className="servir-vitrine-faixa">
+          <div className="servir-conteudo servir-catalogo-heading">
+            <div>
+              <span className="servir-eyebrow">AQUECIMENTO BLACK</span>
+              <h2>Oportunidades</h2>
+            </div>
+            <span className="servir-campanha-label">
+              <FaCompass aria-hidden="true" /> {produtos.length} ofertas
             </span>
-            <h2>Seu próximo favorito está aqui.</h2>
           </div>
-          <span className="servir-campanha-label">
-            <FaCompass aria-hidden="true" /> Servir com Direção
-          </span>
         </div>
 
-        <div
-          className="servir-publicos"
-          role="group"
-          aria-label="Escolher seleção de produtos"
-        >
-          {PUBLICOS.map(({ value, label, icon }) => (
-            <button
-              type="button"
-              key={value}
-              aria-pressed={publico === value}
-              onClick={() => mudarPublico(value)}
-            >
-              {icon}
-              <span>{label}</span>
-              <FaArrowRight
-                className="servir-publico-arrow"
-                aria-hidden="true"
+        <div className="servir-conteudo servir-catalogo-corpo">
+          <div
+            className="servir-categorias"
+            role="group"
+            aria-label="Categorias de produtos"
+          >
+            {CATEGORIAS.map(({ value, label, icon }) => (
+              <button
+                type="button"
+                key={value}
+                aria-pressed={categoria === value}
+                onClick={() => mudarCategoria(value)}
+              >
+                {icon}
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="servir-tools">
+            <label className="servir-field">
+              <FaSearch aria-hidden="true" />
+              <span className="servir-sr-only">Buscar produto</span>
+              <input
+                type="search"
+                placeholder="Buscar por nome ou marca"
+                value={busca}
+                onChange={(event) => {
+                  setBusca(event.target.value);
+                  setLimite(ITENS_POR_PAGINA);
+                }}
               />
-            </button>
-          ))}
-        </div>
-
-        {selecao.length > 0 ? (
-          <>
-            <div className="servir-tools">
+            </label>
+            <div className="servir-guide">
               <label className="servir-field">
-                <FaSearch aria-hidden="true" />
-                <span className="servir-sr-only">Buscar produto</span>
-                <input
-                  type="search"
-                  placeholder="Buscar por nome ou marca"
-                  value={busca}
+                <FaCompass aria-hidden="true" />
+                <span className="servir-sr-only">O que você procura?</span>
+                <select
+                  value={perfil}
                   onChange={(event) => {
-                    setBusca(event.target.value);
+                    setPerfil(event.target.value);
                     setLimite(ITENS_POR_PAGINA);
                   }}
-                />
+                >
+                  <option value="">O que você procura?</option>
+                  {PERFIS.map((opcao) => (
+                    <option key={opcao.value} value={opcao.value}>
+                      {opcao.label}
+                    </option>
+                  ))}
+                </select>
               </label>
-              <div className="servir-guide">
-                <label className="servir-field">
-                  <FaCompass aria-hidden="true" />
-                  <span className="servir-sr-only">O que você procura?</span>
-                  <select
-                    value={perfil}
-                    onChange={(event) => {
-                      setPerfil(event.target.value);
-                      setLimite(ITENS_POR_PAGINA);
-                    }}
-                  >
-                    <option value="">O que você procura?</option>
-                    {PERFIS.map((opcao) => (
-                      <option key={opcao.value} value={opcao.value}>
-                        {opcao.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                {perfil && (
-                  <button
-                    className="servir-clear"
-                    type="button"
-                    title="Limpar escolha"
-                    aria-label="Limpar escolha"
-                    onClick={() => {
-                      setPerfil("");
-                      setLimite(ITENS_POR_PAGINA);
-                    }}
-                  >
-                    <FaUndo aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-            </div>
-
-            <div className="servir-resultados" aria-live="polite">
-              <h3>
-                Seleção {publico === "feminino" ? "feminina" : "masculina"}
-              </h3>
-              <span>
-                {resultados.length}{" "}
-                {resultados.length === 1 ? "opção" : "opções"}
-              </span>
-            </div>
-            <div className="servir-grid">
-              {visiveis.map((produto) => (
-                <article className="servir-product" key={produto.numero}>
-                  <button
-                    type="button"
-                    className="servir-product-photo"
-                    aria-label={`Ver detalhes de ${produto.title}`}
-                    onClick={() => abrirProduto(produto)}
-                  >
-                    {produto.oldPriceValue > produto.priceValue && (
-                      <span className="servir-discount">
-                        {Math.floor(
-                          (1 - produto.priceValue / produto.oldPriceValue) *
-                            100,
-                        )}
-                        % OFF
-                      </span>
-                    )}
-                    <img
-                      src={produto.thumbnail || produto.image}
-                      alt={produto.alt}
-                      width={produto.width}
-                      height={produto.height}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="servir-photo-action">
-                      <FaExpand aria-hidden="true" />
-                    </span>
-                  </button>
-                  <div className="servir-product-info">
-                    <span className="servir-product-brand">
-                      {produto.brand}
-                    </span>
-                    <h4>{produto.title}</h4>
-                    <div className="servir-price-block">
-                      <span className="servir-old-price">
-                        {produto.oldPrice ? (
-                          <>
-                            <span className="servir-sr-only">De </span>
-                            <s>{produto.oldPrice}</s>
-                          </>
-                        ) : (
-                          "\u00a0"
-                        )}
-                      </span>
-                      <div className="servir-price">
-                        <strong>{produto.price}</strong>
-                        {produto.priceNote && <span>{produto.priceNote}</span>}
-                      </div>
-                    </div>
-                    <a
-                      href={linkWhatsApp(produto)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="servir-whatsapp"
-                    >
-                      <FaWhatsapp aria-hidden="true" /> Quero esse
-                      <span className="servir-sr-only">: {produto.title}</span>
-                    </a>
-                    <button
-                      type="button"
-                      className="servir-details"
-                      onClick={() => abrirProduto(produto)}
-                    >
-                      Ver detalhes
-                      <span className="servir-sr-only">
-                        {" "}
-                        de {produto.title}
-                      </span>
-                      <FaArrowRight aria-hidden="true" />
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-            {resultados.length === 0 ? (
-              <div className="servir-empty">
-                <h3>Nenhum produto encontrado.</h3>
-                <p>Tente outro nome ou consulte toda a seleção.</p>
+              {perfil && (
                 <button
+                  className="servir-clear"
                   type="button"
+                  title="Limpar escolha"
+                  aria-label="Limpar escolha"
                   onClick={() => {
-                    setBusca("");
                     setPerfil("");
                     setLimite(ITENS_POR_PAGINA);
                   }}
                 >
-                  Limpar busca
+                  <FaUndo aria-hidden="true" />
                 </button>
-              </div>
-            ) : (
-              <div className="servir-more">
+              )}
+            </div>
+          </div>
+
+          <div className="servir-resultados" aria-live="polite">
+            <h3>{tituloResultados}</h3>
+              {(categoria !== "todas" || busca.trim()) && (
                 <span>
-                  {visiveis.length} de {resultados.length} opções
+                  {resultados.length}{" "}
+                  {resultados.length === 1 ? "opção" : "opções"}
                 </span>
-                {limite < resultados.length && (
+              )}
+          </div>
+          <div className="servir-grid">
+            {visiveis.map((produto) => (
+              <article className="servir-product" key={produto.numero}>
+                <button
+                  type="button"
+                  className="servir-product-photo"
+                  aria-label={`Ver detalhes de ${produto.title}`}
+                  onClick={() => abrirProduto(produto)}
+                >
+                  {produto.oldPriceValue > produto.priceValue && (
+                    <span className="servir-discount">
+                      {Math.floor(
+                        (1 - produto.priceValue / produto.oldPriceValue) *
+                          100,
+                      )}
+                      % OFF
+                    </span>
+                  )}
+                  <img
+                    src={produto.thumbnail || produto.image}
+                    alt={produto.alt}
+                    width={produto.width}
+                    height={produto.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="servir-photo-action">
+                    <FaExpand aria-hidden="true" />
+                  </span>
+                </button>
+                <div className="servir-product-info">
+                  <span className="servir-product-brand">
+                    {produto.brand}
+                  </span>
+                  <h4>{produto.title}</h4>
+                  <div className="servir-price-block">
+                    <span className="servir-old-price">
+                      {produto.oldPrice ? (
+                        <>
+                          <span className="servir-sr-only">De </span>
+                          <s>{produto.oldPrice}</s>
+                        </>
+                      ) : (
+                        "\u00a0"
+                      )}
+                    </span>
+                    <div className="servir-price">
+                      <strong>{produto.price}</strong>
+                      {produto.priceNote && <span>{produto.priceNote}</span>}
+                    </div>
+                  </div>
+                  <a
+                    href={linkWhatsApp(produto)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="servir-whatsapp"
+                  >
+                    <FaWhatsapp aria-hidden="true" /> Quero esse
+                    <span className="servir-sr-only">: {produto.title}</span>
+                  </a>
                   <button
                     type="button"
-                    onClick={() =>
-                      setLimite((atual) => atual + ITENS_POR_PAGINA)
-                    }
+                    className="servir-details"
+                    onClick={() => abrirProduto(produto)}
                   >
-                    Ver mais produtos
-                    <FaChevronDown aria-hidden="true" />
+                    Ver detalhes
+                    <span className="servir-sr-only">
+                      {" "}
+                      de {produto.title}
+                    </span>
+                    <FaArrowRight aria-hidden="true" />
                   </button>
-                )}
-              </div>
-            )}
-          </>
-        ) : (
-          <div className="servir-empty servir-em-breve">
-            <FaMars aria-hidden="true" />
-            <h3>A seleção masculina está chegando.</h3>
-            <p>
-              Enquanto isso, a equipe Bússola ajuda você a encontrar a
-              fragrância certa.
-            </p>
-            <a
-              href={linkWhatsApp()}
-              target="_blank"
-              rel="noreferrer"
-              className="servir-whatsapp"
-            >
-              <FaWhatsapp aria-hidden="true" /> Consultar opções masculinas
-            </a>
+                </div>
+              </article>
+            ))}
           </div>
-        )}
-
-        {/* A historia da campanha fica acessivel sem atrasar a escolha. */}
-        <details className="servir-manifesto">
-          <summary>
-            Uma homenagem que abraça toda Pindoretama
-            <FaChevronDown aria-hidden="true" />
-          </summary>
-          <div>
-            <h3>
-              Nasceu para reconhecer quem serve.
-              <br />
-              Cresceu para valorizar quem faz a vida acontecer.
-            </h3>
-            <p>
-              A Servir com Direção homenageia o Dia do Servidor Público,
-              celebrado em 28 de outubro, e quem dedica seus dias a cuidar,
-              ensinar e atender.
-            </p>
-            <p>
-              Mas esse reconhecimento é para todos: comerciantes,
-              empreendedores, trabalhadores, mães e cada pessoa que faz
-              Pindoretama acontecer. As oportunidades da campanha são abertas a
-              você, independentemente da profissão.
-            </p>
-            <p>
-              Servir com propósito. Valorizar com carinho. Essa é a nossa
-              direção.
-            </p>
-          </div>
-        </details>
+          {resultados.length === 0 ? (
+            <div className="servir-empty">
+              <h3>Nenhum produto encontrado.</h3>
+              <p>Tente outro nome ou consulte todas as ofertas.</p>
+              <button type="button" onClick={limparFiltros}>
+                Limpar filtros
+              </button>
+            </div>
+          ) : (
+            <div className="servir-more">
+              <span>
+                {visiveis.length} de {resultados.length} opções
+              </span>
+              {limite < resultados.length && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLimite((atual) => atual + ITENS_POR_PAGINA)
+                  }
+                >
+                  Ver mais ofertas
+                  <FaChevronDown aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          )}
+          {/* A historia da campanha fica acessivel sem atrasar a escolha. */}
+          <details className="servir-manifesto">
+            <summary>
+              Sobre o Aquecimento Black
+              <FaChevronDown aria-hidden="true" />
+            </summary>
+            <div>
+              <h3>Boas escolhas começam antes da Black.</h3>
+              <p>
+                A Bússola reuniu perfumes, presentes e acessórios para quem quer
+                aproveitar as oportunidades sem esperar pela Black Friday.
+              </p>
+              <p>
+                Consulte as condições de cada produto e fale com nossa equipe
+                pelo WhatsApp para confirmar a disponibilidade.
+              </p>
+            </div>
+          </details>
+        </div>
       </div>
 
       {/* A foto grande so carrega ao abrir. Texto completo com rolagem propria. */}
