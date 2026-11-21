@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import {
   FaArrowRight,
   FaChevronDown,
@@ -15,9 +15,10 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 import produtos from "../data/servirDirecaoCatalogo.json";
+import PromocoesBlack from "./PromocoesBlack";
 import "./campanha.css";
 
-// CAMPANHA ATIVA: AQUECIMENTO BLACK.
+// CAMPANHA ATIVA: BLACK FRIDAY.
 // Nomes, precos, legendas e fotos: src/data/servirDirecaoCatalogo.json.
 // O nome historico do arquivo e os caminhos das fotos foram preservados.
 // A vitrine usa categorias; os dados originais dos produtos nao sao alterados.
@@ -32,7 +33,7 @@ const CATEGORIAS = [
 ];
 
 // IDs do catalogo, na ordem da primeira vitrine. Nenhuma oferta e duplicada.
-const DESTAQUES = new Map([34, 24, 41, 19, 43, 46].map((id, ordem) => [id, ordem]));
+const DESTAQUES = new Map([41, 21, 32, 34, 24, 43].map((id, ordem) => [id, ordem]));
 const ordemDestaque = (item) => DESTAQUES.get(item.numero) ?? DESTAQUES.size;
 
 const PERFIS = [
@@ -52,7 +53,7 @@ function normalizarBusca(texto = "") {
 }
 
 function linkWhatsApp(produto) {
-  const mensagem = `Olá! Vim pelo Aquecimento Black da Bússola e quero saber mais sobre ${produto.title} - ${produto.price}.`;
+  const mensagem = `Olá! Vim pela Black Friday da Bússola e quero saber mais sobre ${produto.title} - ${produto.price}${produto.priceNote ? ` (${produto.priceNote})` : ""}.`;
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
 }
 
@@ -129,26 +130,27 @@ export default function Campanha() {
     <section className="servir-page" id="campanha">
       {/* Uma unica abertura; nao ha uma vitrine extra antes dos produtos. */}
       <div className="servir-brand">
-        <h1 className="servir-sr-only">Aquecimento Black Bússola</h1>
+        <h1 className="servir-sr-only">Black Friday Bússola</h1>
         <img
-          src="/campanhas/aquecimento-black/logo-aquecimento-black.webp"
+          src="/campanhas/black-friday/logo-black-friday.webp"
           className="servir-logo"
-          alt="Aquecimento Black: a direção certa das oportunidades"
-          width="1008"
-          height="672"
+          alt="Black Friday Bússola"
+          width="800"
+          height="765"
           fetchPriority="high"
           decoding="async"
         />
         <p className="servir-convite">
-          Perfumes, presentes e acessórios em condições especiais.
+          Sua direção para aproveitar a Black.
         </p>
-        <a className="servir-hero-cta" href="#catalogo-aquecimento-black">
+        <a className="servir-hero-cta" href="#catalogo-black">
           Ver oportunidades <FaArrowRight aria-hidden="true" />
         </a>
       </div>
 
-      <div className="servir-catalogo" id="catalogo-aquecimento-black">
+      <div className="servir-catalogo" id="catalogo-black">
         {/* Links ja compartilhados continuam chegando ao mesmo catalogo. */}
+        <span id="catalogo-aquecimento-black" className="servir-anchor" aria-hidden="true" />
         <span id="catalogo-servir-direcao" className="servir-anchor" aria-hidden="true" />
         <span
           id="catalogo-rota-alegria"
@@ -158,8 +160,8 @@ export default function Campanha() {
         <div className="servir-vitrine-faixa">
           <div className="servir-conteudo servir-catalogo-heading">
             <div>
-              <span className="servir-eyebrow">AQUECIMENTO BLACK</span>
-              <h2>Oportunidades</h2>
+              <span className="servir-eyebrow">BLACK FRIDAY BÚSSOLA</span>
+              <h2>Oportunidades de verdade.</h2>
             </div>
             <span className="servir-campanha-label">
               <FaCompass aria-hidden="true" /> {produtos.length} ofertas
@@ -246,8 +248,9 @@ export default function Campanha() {
               )}
           </div>
           <div className="servir-grid">
-            {visiveis.map((produto) => (
-              <article className="servir-product" key={produto.numero}>
+            {visiveis.map((produto, index) => (
+              <Fragment key={produto.numero}>
+              <article className="servir-product">
                 <button
                   type="button"
                   className="servir-product-photo"
@@ -319,6 +322,12 @@ export default function Campanha() {
                   </button>
                 </div>
               </article>
+              {/* Uma pausa visual depois de seis itens, dentro do catalogo.
+                  Filtros e busca focam os resultados, sem propagandas alheias. */}
+              {index === ITENS_POR_PAGINA - 1 && categoria === "todas" && !busca.trim() && !perfil && (
+                <PromocoesBlack onAbrirProduto={abrirProduto} />
+              )}
+              </Fragment>
             ))}
           </div>
           {resultados.length === 0 ? (
@@ -350,14 +359,15 @@ export default function Campanha() {
           {/* A historia da campanha fica acessivel sem atrasar a escolha. */}
           <details className="servir-manifesto">
             <summary>
-              Sobre o Aquecimento Black
+              Sobre a Black Friday Bússola
               <FaChevronDown aria-hidden="true" />
             </summary>
             <div>
-              <h3>Boas escolhas começam antes da Black.</h3>
+              <h3>A direção certa das oportunidades.</h3>
               <p>
                 A Bússola reuniu perfumes, presentes e acessórios para quem quer
-                aproveitar as oportunidades sem esperar pela Black Friday.
+                aproveitar as oportunidades da Black Friday com orientação e
+                atendimento de verdade.
               </p>
               <p>
                 Consulte as condições de cada produto e fale com nossa equipe

@@ -22,7 +22,7 @@ export default function Contato() {
           <h2>Fale Conosco</h2>
 
           <p>
-            Consulte as ofertas do Aquecimento Black ou fale com a equipe
+            Consulte as ofertas da Black Friday ou fale com a equipe
             para escolher seu próximo perfume, presente ou acessório.
           </p>
 

@@ -3,23 +3,26 @@
 Os títulos, preços, descrições e caminhos das imagens ficam nesta pasta para
 que possam ser alterados sem procurar dentro do componente visual.
 
-## Campanha atual: Aquecimento Black
+## Campanha atual: Black Friday
 
 **Edite `src/data/servirDirecaoCatalogo.json` para trocar nomes, valores e legendas.**
 Esse é o único catálogo que a página carrega atualmente. As campanhas anteriores
 estão preservadas, mas não são misturadas às novas ofertas.
 
-O Aquecimento Black reaproveita as 54 ofertas de Servir com Direção: nomes,
-preços, condições, fotos, IDs e categorias foram preservados. O nome histórico
+Black Friday reaproveita as 54 ofertas de Servir com Direção: nomes,
+condições, fotos, IDs e categorias foram preservados. Valores alterados a pedido:
+caixinhas compactas R$ 49,90, Paris Elysees feminino e masculino R$ 99,99 cada.
+Liz mantém R$ 159,99, agora com a unidade "cada". O nome histórico
 do JSON e os caminhos das fotos permanecem para evitar mover os arquivos.
-A logo atual fica em `public/campanhas/aquecimento-black/logo-aquecimento-black.webp`.
+A logo atual fica em `public/campanhas/black-friday/logo-black-friday.webp`.
 Os importadores abaixo são históricos: não os rode para trocar apenas o texto
 da campanha, pois as fontes ainda têm a redação anterior.
 
 - `title`, `brand`: nome e marca no card.
 - `price`: preço exibido; `priceValue`: o mesmo valor em centavos.
 - `oldPrice`, `oldPriceValue`: opcionais, somente quando existe preço anterior.
-- `priceNote`: `cada`, `o par` ou vazio.
+- `priceNote`: `cada` para preço por unidade; preserve `o par`, `o combo` ou
+  `com brinde` nas condições especiais. Não deixe esse campo vazio.
 - `description`: legenda completa exibida em **Ver detalhes**.
 - `genero`: campo histórico preservado; não divide mais a vitrine.
 - `category`: filtro da vitrine, com perfumes, body splash, kits e acessórios.
@@ -33,6 +36,23 @@ Para trocar a ordem inicial, edite os IDs de `DESTAQUES` em `Campanha.jsx`;
 isso não altera nem duplica o cadastro. A busca e a categoria filtram, e o guia
 apenas prioriza as ofertas. Novos registros usam IDs únicos e fotos em
 `public/campanhas/servir-com-direcao/`.
+
+### Carrossel Black Friday
+
+- `src/data/blackPromocoes.json`: lista de artes e `produtoId` do catálogo.
+- `src/components/PromocoesBlack.jsx`: rolagem por toque, teclado e botões;
+  clicar na arte abre os detalhes do produto já cadastrado, sem duplicá-lo.
+- `src/components/promocoes-black.css`: dimensões responsivas da faixa.
+- `public/campanhas/black-friday/`: cópias WebP otimizadas dos pôsteres.
+- O carrossel aparece após seis produtos e some durante a busca ou filtragem.
+  Não há troca automática que interrompa a leitura.
+- A arte antiga `01.png` tem o preço anterior das caixinhas e não é usada;
+  o carrossel utiliza `Oferta Black Friday_ Caixinhas de Som.png` (R$ 49,90).
+- Para mudar preços, edite o catálogo e substitua também a arte se ela contiver
+  o valor impresso. O texto abaixo da imagem usa o cadastro, sem preço duplicado.
+
+Pendente: a legenda Kids do Boticário aguarda foto correta. A imagem recebida
+é Blossom Kids e não foi associada à marca Boticário, conforme orientação da loja.
 
 ### Complementos de 26/10/2026
 

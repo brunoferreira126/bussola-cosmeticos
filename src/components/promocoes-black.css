@@ -1,0 +1,131 @@
+/* Faixa comercial no fluxo do catalogo, nao uma segunda vitrine de produtos.
+   O overflow pertence apenas a trilha; o documento nunca ganha rolagem lateral. */
+.black-promocoes {
+  border-block: 1px solid #762323;
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 28px 0;
+  margin-block: 10px;
+}
+.black-promocoes-heading {
+  align-items: center;
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.black-promocoes-eyebrow {
+  color: #ffdf00;
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.black-promocoes-heading h3 {
+  color: #fff;
+  font-size: 1.75rem;
+  font-weight: 750;
+  line-height: 1.2;
+  scroll-margin-top: 120px;
+}
+.black-promocoes-nav {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+.black-promocoes-nav button {
+  align-items: center;
+  background: #e9242d;
+  border: 1px solid #ff5260;
+  border-radius: 5px;
+  color: #fff;
+  display: flex;
+  height: 44px;
+  justify-content: center;
+  width: 44px;
+}
+.black-promocoes-nav button:hover:not(:disabled) { background: #bd1821; }
+.black-promocoes-nav button:disabled {
+  background: #191919;
+  border-color: #444;
+  color: #777;
+  cursor: default;
+}
+.black-promocoes-trilha {
+  display: grid;
+  gap: 16px;
+  grid-auto-columns: calc((100% - 48px) / 3.25);
+  grid-auto-flow: column;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 4px 2px 18px;
+  scrollbar-color: #e9242d #292929;
+  scrollbar-width: thin;
+  scroll-snap-type: x mandatory;
+}
+.black-promocoes-trilha li {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.black-promocao-abrir {
+  background: #121212;
+  border: 1px solid #70292b;
+  border-radius: 6px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  transition: border-color 160ms;
+  width: 100%;
+}
+.black-promocao-abrir:hover { border-color: #ffdf00; }
+.black-promocao-abrir > img {
+  aspect-ratio: 4 / 5;
+  background: #000;
+  display: block;
+  height: auto;
+  object-fit: contain;
+  width: 100%;
+}
+.black-promocao-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  width: 100%;
+}
+.black-promocao-info > span:first-child {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  min-height: 2.8em;
+  overflow-wrap: anywhere;
+}
+.black-promocao-preco {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-top: auto;
+}
+.black-promocao-preco strong { color: #ffdf00; font-size: 1.1rem; }
+.black-promocao-preco small { color: #ddd; font-size: 0.8rem; }
+.black-promocao-preco svg { align-self: center; margin-left: auto; }
+@media (max-width: 900px) {
+  .black-promocoes-trilha { grid-auto-columns: calc((100% - 32px) / 2.2); }
+}
+@media (max-width: 640px) {
+  .black-promocoes { margin-block: 4px; padding-block: 24px; }
+  .black-promocoes-heading { gap: 12px; margin-bottom: 16px; }
+  .black-promocoes-heading h3 { font-size: 1.25rem; }
+  .black-promocoes-trilha { gap: 12px; grid-auto-columns: 84%; }
+  .black-promocao-info { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .black-promocao-abrir { transition: none; }
+}
