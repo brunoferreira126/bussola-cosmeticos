@@ -73,6 +73,25 @@ for (const [numero, valor] of [[41, 4990], [21, 9999], [32, 9999], [11, 15999]])
   assert.equal(item.priceNote, "cada", `Unidade ausente: ${item.title}`);
 }
 assert.equal(posters.length, 10, "Artes Black incompletas");
+// Revisao de valores: a condicao Pix/especie pertence somente aos fones.
+const earphones = products.find((item) => item.numero === 45);
+assert.equal(earphones.priceValue, 4999);
+assert.equal(earphones.priceNote, "cada no Pix ou em espécie");
+assert.ok(earphones.description.includes("R$ 49,99 cada, no Pix ou em espécie"));
+assert.ok(!earphones.description.includes("R$ 59,99"));
+const arabian = products.find((item) => item.numero === 27);
+assert.equal(arabian.priceValue, 24799);
+assert.equal(arabian.oldPriceValue, 36890);
+assert.equal(arabian.priceNote, "cada");
+assert.ok(arabian.description.includes("de R$ 368,90 por R$ 247,99 cada"));
+assert.ok(arabian.profiles.includes("condicao-especial"));
+assert.ok(!arabian.description.includes("R$ 289,99"));
+const wepink = products.find((item) => item.numero === 22);
+assert.equal(wepink.priceValue, 14899);
+assert.equal(wepink.price, "A partir de R$ 148,99");
+assert.equal(wepink.priceNote, "cada");
+assert.ok(wepink.description.includes("a partir de R$ 148,99 cada"));
+assert.ok(!wepink.description.includes("R$ 139,99"));
 assert.equal(new Set(posters.map((poster) => poster.produtoId)).size, posters.length);
 for (const poster of posters) {
   assert.ok(products.some((product) => product.numero === poster.produtoId), "Arte sem produto correspondente");

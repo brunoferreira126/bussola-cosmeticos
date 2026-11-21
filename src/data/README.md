@@ -18,6 +18,12 @@ A logo atual fica em `public/campanhas/black-friday/logo-black-friday.webp`.
 Os importadores abaixo são históricos: não os rode para trocar apenas o texto
 da campanha, pois as fontes ainda têm a redação anterior.
 
+Revisão de preços da Black: fones Bluetooth (4 modelos) por R$ 49,99 cada
+no Pix ou em espécie; Shagaf Al Ward, Leen ou Amnia de R$ 368,90 por
+R$ 247,99 cada; perfumes Wepink a partir de R$ 148,99 cada.
+A condição de pagamento dos fones fica em `priceNote` e aparece no card,
+nos detalhes e na mensagem de WhatsApp. Não aplique essa condição aos demais.
+
 - `title`, `brand`: nome e marca no card.
 - `price`: preço exibido; `priceValue`: o mesmo valor em centavos.
 - `oldPrice`, `oldPriceValue`: opcionais, somente quando existe preço anterior.
