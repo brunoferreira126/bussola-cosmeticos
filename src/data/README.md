@@ -3,18 +3,52 @@
 Os títulos, preços, descrições e caminhos das imagens ficam nesta pasta para
 que possam ser alterados sem procurar dentro do componente visual.
 
-## Campanha atual: Black Friday
+## Campanha atual: Aniversário & Natal
+
+O catálogo continua em **`src/data/servirDirecaoCatalogo.json`**. Os 55 produtos,
+preços atuais e anteriores, condições, brindes, IDs, perfis e fotos foram
+preservados. Só as referências editoriais à campanha anterior foram trocadas.
+Os nomes reais dos produtos Secret Black e Egeo Bomb Black não são campanha.
+
+- `src/data/campanhaAtual.mjs`: nome, seleção do carrossel e data do aniversário.
+  A contagem termina em **12/12/2026 às 00h, horário de Brasília** (`-03:00`).
+  No dia 12 aparece "É hoje"; a partir do dia 13 a abertura permanece natalina,
+  sem contador negativo nem reinício automático para outro ano.
+- `src/components/AberturaCelebracao.jsx` e `celebracao.css`: arte, textos e
+  contador acessível. Pausa de atualização em abas ocultas e respeito ao modo
+  de movimento reduzido são tratados no componente.
+- `src/components/PresentesCelebracao.jsx` e `presentes-celebracao.css`:
+  carrossel com fotos reais e preços do próprio catálogo. Os pôsteres antigos
+  não são mais carregados. Para trocar a seleção, altere `selecaoPresentes`.
+- `public/campanhas/aniversario-natal/`: arte em WebP para desktop e celular.
+  Criada com a ferramenta nativa de imagens a partir do emblema de 1 ano das
+  artes da loja. Brief: emblema dourado fiel, cenário verde-escuro com presentes
+  vinho, laços dourados e ramos de pinheiro; área livre à esquerda para texto.
+  `guirlanda.webp` é o adorno transparente com pinheiros, laços vinho e detalhes
+  dourados. Ele ocupa espaço reservado na abertura e no carrossel, sem cobrir
+  controles. O mesmo arquivo decora o título do catálogo e uma faixa reservada
+  no topo de cada card, sem recortar ou sobrepor as fotos dos produtos.
+  Brief usado na ferramenta nativa: guirlanda fotográfica horizontal,
+  fundo transparente, ramos verdes, três laços vinho, adornos dourados e azevinho.
+- `scripts/verificar-contagem-aniversario.mjs`: testes de fuso e viradas de data.
+  Execute também `node scripts/verificar-catalogo-servir.mjs` e o build.
+
+Os arquivos da campanha anterior foram preservados para histórico, mas não são
+importados pela tela atual. A aprovação desta versão é local, antes de publicar.
+
+## Histórico: Black Friday
 
 **Edite `src/data/servirDirecaoCatalogo.json` para trocar nomes, valores e legendas.**
 Esse é o único catálogo que a página carrega atualmente. As campanhas anteriores
 estão preservadas, mas não são misturadas às novas ofertas.
 
-Black Friday reaproveita as 54 ofertas de Servir com Direção: nomes,
+Black Friday reaproveita as 54 ofertas de Servir com Direção e acrescenta
+Blossom Kids Laranjinha (55 ofertas no total). Nos itens anteriores, nomes,
 condições, fotos, IDs e categorias foram preservados. Valores alterados a pedido:
 caixinhas compactas R$ 49,90, Paris Elysees feminino e masculino R$ 99,99 cada.
 Liz mantém R$ 159,99, agora com a unidade "cada". O nome histórico
 do JSON e os caminhos das fotos permanecem para evitar mover os arquivos.
-A logo atual fica em `public/campanhas/black-friday/logo-black-friday.webp`.
+A logo daquela campanha fica em `public/campanhas/black-friday/logo-black-friday.webp`.
 Os importadores abaixo são históricos: não os rode para trocar apenas o texto
 da campanha, pois as fontes ainda têm a redação anterior.
 
@@ -57,8 +91,13 @@ apenas prioriza as ofertas. Novos registros usam IDs únicos e fotos em
 - Para mudar preços, edite o catálogo e substitua também a arte se ela contiver
   o valor impresso. O texto abaixo da imagem usa o cadastro, sem preço duplicado.
 
-Pendente: a legenda Kids do Boticário aguarda foto correta. A imagem recebida
-é Blossom Kids e não foi associada à marca Boticário, conforme orientação da loja.
+### Blossom Kids Laranjinha
+
+Oferta de número `55`: de R$ 139,99 por R$ 99,99 cada, com nécessaire de brinde.
+A loja confirmou a marca **Blossom Kids**, corrigindo a menção a Boticário da
+legenda inicial. A foto recebida foi preservada, com cópias WebP maior e de 480 px
+em `public/campanhas/black-friday/`. Ela aparece primeiro em `DESTAQUES` e também
+nos filtros Perfumes, presentes, até R$ 100 e ofertas com desconto.
 
 ### Complementos de 26/10/2026
 

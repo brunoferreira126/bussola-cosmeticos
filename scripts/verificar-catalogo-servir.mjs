@@ -7,7 +7,6 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const products = JSON.parse(readFileSync(path.join(root, "src/data/servirDirecaoCatalogo.json"), "utf8"));
-const posters = JSON.parse(readFileSync(path.join(root, "src/data/blackPromocoes.json"), "utf8"));
 const money = (cents) => `R$ ${Math.floor(cents / 100)},${String(cents % 100).padStart(2, "0")}`;
 
 assert.ok(products.length > 0, "Catalogo vazio");
@@ -22,7 +21,7 @@ for (const item of products) {
   // Toda oferta explicita a unidade; pares, combos e brindes mantem sua condicao.
   assert.ok(item.priceNote?.trim(), `Unidade ou condicao ausente: ${item.title}`);
   assert.ok(!/[\uFFFD]|\u00c3[\u00a3\u00a7]/u.test(item.description), `Acentos invalidos: ${item.title}`);
-  assert.ok(!/servir com dire[cç][aã]o|servidores públicos|aquecimento black/iu.test(
+  assert.ok(!/servir com dire[cç][aã]o|servidores públicos|aquecimento black|black friday|black bússola|nossa black/iu.test(
     [item.summary, item.description, item.alt].join(" "),
   ), `Texto da campanha anterior: ${item.title}`);
   if (item.oldPriceValue) {
@@ -65,14 +64,15 @@ assert.equal(additions.find((item) => item.category === "kit").genero, "masculin
 const shared = products.filter((item) => item.genero === "unissex");
 assert.ok(shared.every((item) => item.profiles.includes("utilidade") || item.profiles.includes("presentear")));
 assert.ok(existsSync(path.join(root, "public/marca/logo-bussola.webp")));
-assert.ok(existsSync(path.join(root, "public/campanhas/black-friday/logo-black-friday.webp")));
-// Valores aprovados para a Black, sem alterar os outros precos do catalogo.
+assert.ok(existsSync(path.join(root, "public/campanhas/aniversario-natal/celebracao.webp")));
+assert.ok(existsSync(path.join(root, "public/campanhas/aniversario-natal/celebracao-mobile.webp")));
+assert.ok(existsSync(path.join(root, "public/campanhas/aniversario-natal/guirlanda.webp")));
+// Valores ja aprovados: a identidade nova nao modifica precos ou condicoes.
 for (const [numero, valor] of [[41, 4990], [21, 9999], [32, 9999], [11, 15999]]) {
   const item = products.find((product) => product.numero === numero);
-  assert.equal(item.priceValue, valor, `Preco Black incorreto: ${item.title}`);
+    assert.equal(item.priceValue, valor, `Preco aprovado incorreto: ${item.title}`);
   assert.equal(item.priceNote, "cada", `Unidade ausente: ${item.title}`);
 }
-assert.equal(posters.length, 10, "Artes Black incompletas");
 // Revisao de valores: a condicao Pix/especie pertence somente aos fones.
 const earphones = products.find((item) => item.numero === 45);
 assert.equal(earphones.priceValue, 4999);
@@ -92,10 +92,14 @@ assert.equal(wepink.price, "A partir de R$ 148,99");
 assert.equal(wepink.priceNote, "cada");
 assert.ok(wepink.description.includes("a partir de R$ 148,99 cada"));
 assert.ok(!wepink.description.includes("R$ 139,99"));
-assert.equal(new Set(posters.map((poster) => poster.produtoId)).size, posters.length);
-for (const poster of posters) {
-  assert.ok(products.some((product) => product.numero === poster.produtoId), "Arte sem produto correspondente");
-  assert.ok(poster.image.startsWith("/campanhas/black-friday/"));
-  assert.ok(existsSync(path.join(root, "public", poster.image)), `Arte ausente: ${poster.image}`);
-}
+// Identificacao confirmada pela loja: esta foto e Blossom Kids, nao Boticario.
+const kids = products.find((item) => item.numero === 55);
+assert.ok(kids, "Blossom Kids ausente");
+assert.equal(kids.brand, "Blossom Kids");
+assert.equal(kids.priceValue, 9999);
+assert.equal(kids.oldPriceValue, 13999);
+assert.equal(kids.priceNote, "cada, com nécessaire de brinde");
+assert.ok(kids.title.includes("Laranjinha"));
+assert.ok(!/botic[aá]rio/iu.test([kids.title, kids.brand, kids.description, kids.alt].join(" ")));
+assert.equal(products.filter((item) => item.importKey === kids.importKey).length, 1);
 console.log(`OK: ${products.length} produtos, precos, textos e imagens conferidos.`);

@@ -1,0 +1,164 @@
+/* Aniversario e Natal: arte aberta, texto vivo e contador independente da foto.
+   Os tamanhos da tipografia sao fixos por breakpoint, nunca dependentes de vw. */
+.celebracao-hero {
+  background: #03251b;
+  border-bottom: 1px solid #b89a59;
+  color: #fff;
+  isolation: isolate;
+  min-height: 586px;
+  overflow: hidden;
+  position: relative;
+}
+.celebracao-arte {
+  bottom: 0;
+  display: block;
+  position: absolute;
+  right: 0;
+  top: 80px;
+  width: 100%;
+  z-index: -1;
+}
+.celebracao-arte img {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  width: 100%;
+}
+.celebracao-conteudo {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 112px 24px 24px;
+}
+.celebracao-cabecalho { max-width: 560px; }
+.celebracao-data {
+  align-items: center;
+  color: #e9d39d;
+  display: flex;
+  font-size: 0.8rem;
+  font-weight: 700;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.celebracao-cabecalho h1 {
+  color: #fff;
+  font-size: 3.25rem;
+  font-weight: 500;
+  line-height: 1.04;
+  margin: 0;
+}
+.celebracao-cabecalho h1 strong {
+  color: #edcf83;
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25em;
+  font-weight: 500;
+  line-height: 1.12;
+}
+.celebracao-convite {
+  color: #e0e8dd;
+  font-size: 1.12rem;
+  line-height: 1.5;
+  margin: 16px 0 20px;
+  max-width: 440px;
+}
+.celebracao-contagem { max-width: 360px; }
+.celebracao-contagem > p { color: #d1dccf; font-size: 0.875rem; margin-bottom: 10px; }
+.celebracao-relogio {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+}
+.celebracao-unidade {
+  align-items: center;
+  border-bottom: 1px solid #9a824a;
+  display: flex;
+  flex-direction: column;
+  min-height: 78px;
+  overflow: hidden;
+  padding-bottom: 9px;
+}
+.celebracao-numero {
+  animation: celebracao-digito 240ms ease-out;
+  color: #f2d68f;
+  display: block;
+  font-size: 2.6rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+  line-height: 1.2;
+}
+.celebracao-unidade-label { color: #d4dfd4; font-size: 0.75rem; line-height: 1.5; }
+.celebracao-cta {
+  align-items: center;
+  background: #e6c77e;
+  border: 1px solid #ecd49c;
+  border-radius: 5px;
+  color: #173223;
+  display: inline-flex;
+  font-size: 0.94rem;
+  font-weight: 750;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 23px;
+  min-height: 46px;
+  padding: 10px 23px;
+  text-decoration: none;
+}
+.celebracao-cta:hover { background: #f6dea8; }
+.celebracao-guirlanda {
+  background-image: url("/campanhas/aniversario-natal/guirlanda.webp");
+  background-position: center;
+  background-repeat: repeat-x;
+  background-size: 360px auto;
+  height: 56px;
+  pointer-events: none;
+  position: relative;
+}
+.celebracao-chegou {
+  border-left: 2px solid #e3c47c;
+  display: grid;
+  gap: 6px;
+  max-width: 400px;
+  padding: 9px 0 9px 16px;
+}
+.celebracao-chegou strong { color: #f0d28a; font-size: 1.4rem; }
+.celebracao-chegou span { color: #dbe4d8; font-size: 0.9rem; line-height: 1.5; }
+@keyframes celebracao-digito { from { opacity: 0.6; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (min-width: 1700px) {
+  .celebracao-arte { right: max(0px, calc((100% - 1520px) / 2)); }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  .celebracao-arte { opacity: 0.65; right: -100px; }
+  .celebracao-cabecalho h1 { font-size: 2.85rem; }
+}
+@media (max-width: 640px) {
+  .celebracao-hero { min-height: 0; }
+  .celebracao-arte { bottom: auto; height: 278px; top: 76px; }
+  .celebracao-arte img { object-fit: cover; object-position: center; }
+  .celebracao-conteudo { padding: 106px 16px 26px; }
+  .celebracao-cabecalho { min-height: 238px; width: 49%; }
+  .celebracao-data { font-size: 0.66rem; gap: 6px; margin-bottom: 18px; white-space: nowrap; }
+  .celebracao-data svg { display: none; }
+  .celebracao-cabecalho h1 { font-size: 1.9rem; }
+  .celebracao-cabecalho h1 strong { font-size: 1.3em; margin-top: 6px; }
+  .celebracao-convite { font-size: 1rem; line-height: 1.4; margin: 0 0 18px; }
+  .celebracao-convite br { display: none; }
+  .celebracao-contagem { max-width: 360px; }
+  .celebracao-relogio { gap: 12px; }
+  .celebracao-unidade { min-height: 65px; padding-bottom: 6px; }
+  .celebracao-numero { font-size: 2.05rem; }
+  .celebracao-contagem > p { font-size: 0.8rem; }
+  .celebracao-cta { font-size: 0.875rem; margin-top: 18px; min-height: 44px; width: 100%; }
+  .celebracao-guirlanda { background-size: 300px auto; height: 48px; }
+}
+@media (max-width: 375px) {
+  .celebracao-arte { height: 220px; top: 80px; }
+  .celebracao-conteudo { padding-top: 108px; }
+  .celebracao-cabecalho { min-height: 194px; width: 49%; }
+  .celebracao-cabecalho h1 { font-size: 1.6rem; }
+  .celebracao-cabecalho h1 strong { font-size: 1.25em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .celebracao-numero { animation: none; }
+}

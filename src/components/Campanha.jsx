@@ -1,6 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import {
-  FaArrowRight,
   FaChevronDown,
   FaCompass,
   FaExpand,
@@ -15,10 +14,12 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 import produtos from "../data/servirDirecaoCatalogo.json";
-import PromocoesBlack from "./PromocoesBlack";
+import AberturaCelebracao from "./AberturaCelebracao";
+import PresentesCelebracao from "./PresentesCelebracao";
+import { CAMPANHA } from "../data/campanhaAtual.mjs";
 import "./campanha.css";
 
-// CAMPANHA ATIVA: BLACK FRIDAY.
+// CAMPANHA ATIVA: ANIVERSARIO & NATAL. Datas e selecao: campanhaAtual.mjs.
 // Nomes, precos, legendas e fotos: src/data/servirDirecaoCatalogo.json.
 // O nome historico do arquivo e os caminhos das fotos foram preservados.
 // A vitrine usa categorias; os dados originais dos produtos nao sao alterados.
@@ -33,7 +34,7 @@ const CATEGORIAS = [
 ];
 
 // IDs do catalogo, na ordem da primeira vitrine. Nenhuma oferta e duplicada.
-const DESTAQUES = new Map([41, 21, 32, 34, 24, 43].map((id, ordem) => [id, ordem]));
+const DESTAQUES = new Map([55, 41, 21, 32, 34, 24, 43].map((id, ordem) => [id, ordem]));
 const ordemDestaque = (item) => DESTAQUES.get(item.numero) ?? DESTAQUES.size;
 
 const PERFIS = [
@@ -53,7 +54,7 @@ function normalizarBusca(texto = "") {
 }
 
 function linkWhatsApp(produto) {
-  const mensagem = `Olá! Vim pela Black Friday da Bússola e quero saber mais sobre ${produto.title} - ${produto.price}${produto.priceNote ? ` (${produto.priceNote})` : ""}.`;
+  const mensagem = `Olá! Vim pela campanha ${CAMPANHA.nome} e quero saber mais sobre ${produto.title} - ${produto.price}${produto.priceNote ? ` (${produto.priceNote})` : ""}.`;
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
 }
 
@@ -128,28 +129,11 @@ export default function Campanha() {
 
   return (
     <section className="servir-page" id="campanha">
-      {/* Uma unica abertura; nao ha uma vitrine extra antes dos produtos. */}
-      <div className="servir-brand">
-        <h1 className="servir-sr-only">Black Friday Bússola</h1>
-        <img
-          src="/campanhas/black-friday/logo-black-friday.webp"
-          className="servir-logo"
-          alt="Black Friday Bússola"
-          width="800"
-          height="765"
-          fetchPriority="high"
-          decoding="async"
-        />
-        <p className="servir-convite">
-          Sua direção para aproveitar a Black.
-        </p>
-        <a className="servir-hero-cta" href="#catalogo-black">
-          Ver oportunidades <FaArrowRight aria-hidden="true" />
-        </a>
-      </div>
+      <AberturaCelebracao />
 
-      <div className="servir-catalogo" id="catalogo-black">
+      <div className="servir-catalogo" id="catalogo-celebracao">
         {/* Links ja compartilhados continuam chegando ao mesmo catalogo. */}
+        <span id="catalogo-black" className="servir-anchor" aria-hidden="true" />
         <span id="catalogo-aquecimento-black" className="servir-anchor" aria-hidden="true" />
         <span id="catalogo-servir-direcao" className="servir-anchor" aria-hidden="true" />
         <span
@@ -160,9 +144,10 @@ export default function Campanha() {
         <div className="servir-vitrine-faixa">
           <div className="servir-conteudo servir-catalogo-heading">
             <div>
-              <span className="servir-eyebrow">BLACK FRIDAY BÚSSOLA</span>
-              <h2>Oportunidades de verdade.</h2>
+              <span className="servir-eyebrow">ANIVERSÁRIO & NATAL</span>
+              <h2>Escolhas para celebrar.</h2>
             </div>
+            <span className="servir-catalogo-adorno" aria-hidden="true" />
             <span className="servir-campanha-label">
               <FaCompass aria-hidden="true" /> {produtos.length} ofertas
             </span>
@@ -318,14 +303,14 @@ export default function Campanha() {
                       {" "}
                       de {produto.title}
                     </span>
-                    <FaArrowRight aria-hidden="true" />
+                    <FaExpand aria-hidden="true" />
                   </button>
                 </div>
               </article>
               {/* Uma pausa visual depois de seis itens, dentro do catalogo.
                   Filtros e busca focam os resultados, sem propagandas alheias. */}
               {index === ITENS_POR_PAGINA - 1 && categoria === "todas" && !busca.trim() && !perfil && (
-                <PromocoesBlack onAbrirProduto={abrirProduto} />
+                <PresentesCelebracao onAbrirProduto={abrirProduto} />
               )}
               </Fragment>
             ))}
@@ -359,15 +344,15 @@ export default function Campanha() {
           {/* A historia da campanha fica acessivel sem atrasar a escolha. */}
           <details className="servir-manifesto">
             <summary>
-              Sobre a Black Friday Bússola
+              Nosso aniversário. Seu Natal.
               <FaChevronDown aria-hidden="true" />
             </summary>
             <div>
-              <h3>A direção certa das oportunidades.</h3>
+              <h3>Um ano de histórias. Muitos motivos para presentear.</h3>
               <p>
-                A Bússola reuniu perfumes, presentes e acessórios para quem quer
-                aproveitar as oportunidades da Black Friday com orientação e
-                atendimento de verdade.
+                No dia 12 de dezembro, a Bússola celebra seu primeiro aniversário.
+                E, neste clima de Natal, cada escolha é uma forma de agradecer,
+                surpreender e estar perto de quem importa.
               </p>
               <p>
                 Consulte as condições de cada produto e fale com nossa equipe

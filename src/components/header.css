@@ -3,7 +3,7 @@
   top: 0;
   width: 100%;
   z-index: 100;
-  background: rgba(12,12,12,0.97);
+  background: rgba(5, 28, 19, 0.98);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(230, 184, 92, 0.3);
 }
@@ -52,7 +52,7 @@
   display: block;
   width: 26px;
   height: 2px;
-  background: #987133;
+  background: #d9bf7c;
   margin: 6px 0;
   transition: 0.3s;
 }
@@ -69,7 +69,7 @@
     left: 0;
     width: 100%;
     height: calc(100dvh - 80px);
-    background: #111;
+    background: #09291c;
     flex-direction: column;
     align-items: center;
     justify-content: center;

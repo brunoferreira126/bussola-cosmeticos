@@ -28,7 +28,7 @@ export default function Footer() {
           <ul>
             <li><a href="#campanha">Início</a></li>
             <li><a href="#sobre">Sobre</a></li>
-            <li><a href="#catalogo-black">Produtos</a></li>
+            <li><a href="#catalogo-celebracao">Presentes</a></li>
             <li><a href="#contato">Contatos</a></li>
           </ul>
         </div>

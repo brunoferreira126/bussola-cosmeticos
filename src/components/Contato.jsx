@@ -22,8 +22,8 @@ export default function Contato() {
           <h2>Fale Conosco</h2>
 
           <p>
-            Consulte as ofertas da Black Friday ou fale com a equipe
-            para escolher seu próximo perfume, presente ou acessório.
+            Celebre nosso aniversário e escolha seus presentes de Natal.
+            Nossa equipe ajuda você a encontrar o perfume, presente ou acessório certo.
           </p>
 
           <div className="contato-links">

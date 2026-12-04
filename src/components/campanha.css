@@ -1,19 +1,18 @@
-/* BLACK FRIDAY
-   Preto, vermelho e amarelo das artes; fotos originais preservadas.
-   Estilos isolados das campanhas arquivadas, com dimensoes estaveis. */
+/* ANIVERSARIO & NATAL
+   Verde, vinho, dourado e superficies claras; fotos originais preservadas.
+   Classes historicas mantidas para isolar a mudanca das campanhas arquivadas. */
 .servir-page {
   /* Paleta centralizada: altere aqui para manter cards e leitura coerentes. */
-  --servir-ink: #f5f5f5;
-  --servir-muted: #bcbcbc;
-  /* Alias historico mantido: o destaque agora e amarelo, conforme os posters. */
-  --servir-gold: #ffdf00;
-  --servir-red: #ef2835;
-  --servir-border: #3b3032;
-  --servir-surface: #151515;
-  --servir-photo: #0c0c0c;
-  background: #090909;
+  --servir-ink: #1c382c;
+  --servir-muted: #5e6d62;
+  --servir-gold: #865e20;
+  --servir-red: #8d263a;
+  --servir-border: #cbd5cb;
+  --servir-surface: #ffffff;
+  --servir-photo: #10231b;
+  background: #f3f6ef;
   color: var(--servir-ink);
-  color-scheme: dark;
+  color-scheme: light;
   font-family:
     system-ui,
     -apple-system,
@@ -51,78 +50,6 @@
   border: 0;
 }
 
-/* A arte ocupa o centro, sem moldura; os arcos repetem a identidade recebida.
-   So os ornamentos sao recortados. As fotos de produtos nunca sao cortadas. */
-.servir-brand {
-  align-items: center;
-  background: #080808;
-  border-bottom: 1px solid var(--servir-red);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  overflow: hidden;
-  padding: 88px 24px 28px;
-  position: relative;
-  text-align: center;
-}
-.servir-brand::before,
-.servir-brand::after {
-  border: 1px solid #b52630;
-  border-radius: 50%;
-  content: "";
-  height: 1000px;
-  pointer-events: none;
-  position: absolute;
-  width: 1600px;
-}
-.servir-brand::before {
-  left: calc(50% - 1650px);
-  top: -690px;
-  transform: rotate(-25deg);
-}
-.servir-brand::after {
-  border-color: #7a242b;
-  left: calc(50% + 30px);
-  top: -730px;
-  transform: rotate(22deg);
-}
-.servir-logo {
-  animation: servir-entrada 700ms ease-out both;
-  display: block;
-  height: auto;
-  max-width: 100%;
-  position: relative;
-  width: 324px;
-  z-index: 1;
-}
-.servir-convite {
-  color: #e0e0e0;
-  font-size: 1rem;
-  line-height: 1.5;
-  max-width: 480px;
-  position: relative;
-  z-index: 1;
-}
-.servir-hero-cta {
-  align-items: center;
-  background: var(--servir-gold);
-  border-radius: 6px;
-  color: #16110a;
-  display: inline-flex;
-  font-size: 0.88rem;
-  font-weight: 750;
-  gap: 10px;
-  justify-content: center;
-  min-height: 44px;
-  padding: 8px 20px;
-  position: relative;
-  text-decoration: none;
-  z-index: 1;
-}
-.servir-hero-cta:hover {
-  background: #ffed61;
-}
-
 /* Faixa em largura total; controles e produtos usam o mesmo alinhamento. */
 .servir-catalogo {
   position: relative;
@@ -139,9 +66,9 @@
   padding-inline: 24px;
 }
 .servir-vitrine-faixa {
-  background: #111113;
+  background: #e5ecdf;
   border-bottom: 2px solid var(--servir-red);
-  color: #fff;
+  color: var(--servir-ink);
 }
 .servir-catalogo-heading {
   align-items: center;
@@ -161,13 +88,22 @@
 }
 .servir-catalogo-heading h2 {
   font-size: 2.15rem;
-  font-weight: 780;
+  font-weight: 500;
   line-height: 1.15;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.servir-catalogo-adorno {
+  background: url("/campanhas/aniversario-natal/guirlanda.webp") center / 260px auto no-repeat;
+  display: block;
+  flex: 1;
+  height: 46px;
+  max-width: 260px;
+  pointer-events: none;
 }
 .servir-campanha-label {
   align-items: center;
   border-left: 1px solid #6a3035;
-  color: #ddd;
+  color: #536457;
   display: flex;
   flex-shrink: 0;
   font-size: 0.82rem;
@@ -209,9 +145,9 @@
   border-color: var(--servir-gold);
 }
 .servir-categorias button[aria-pressed="true"] {
-  background: var(--servir-gold);
-  border-color: var(--servir-gold);
-  color: #16110a;
+  background: #214d37;
+  border-color: #214d37;
+  color: #fff;
 }
 .servir-categorias button[aria-pressed="true"] svg {
   color: inherit;
@@ -267,12 +203,12 @@
   min-width: 0;
 }
 .servir-guide .servir-field {
-  background: #221316;
-  border-color: #8b3039;
+  background: #e5eddf;
+  border-color: #b7cab7;
   flex: 1;
 }
 .servir-guide select {
-  color: #fff;
+  color: #214d37;
   font-weight: 650;
 }
 .servir-clear {
@@ -325,6 +261,20 @@
   border-color: var(--servir-red);
   box-shadow: 0 8px 24px #00000040;
 }
+/* Faixa natalina em espaco proprio: nao recobre a foto nem os controles.
+   Reutiliza o mesmo WebP da abertura, sem novos downloads por produto. */
+.servir-product::before {
+  background-color: var(--servir-photo);
+  background-image: url("/campanhas/aniversario-natal/guirlanda.webp");
+  background-position: center;
+  background-repeat: repeat-x;
+  background-size: 210px auto;
+  border-bottom: 1px solid #9e824a;
+  content: "";
+  display: block;
+  flex: 0 0 24px;
+  width: 100%;
+}
 .servir-product-photo {
   background: var(--servir-photo);
   border: 0;
@@ -344,7 +294,7 @@
   width: 100%;
 }
 .servir-discount {
-  background: #b51623;
+  background: #8e283b;
   border: 1px solid #ff5360;
   border-radius: 3px;
   color: #fff;
@@ -358,11 +308,11 @@
 }
 .servir-photo-action {
   align-items: center;
-  background: #161616f0;
+  background: #173c2de8;
   border: 1px solid #79343a;
   border-radius: 50%;
   bottom: 10px;
-  color: var(--servir-gold);
+  color: #ead197;
   display: flex;
   height: 30px;
   justify-content: center;
@@ -401,7 +351,7 @@
   padding-top: 4px;
 }
 .servir-old-price {
-  color: #a6a39b;
+  color: #68766a;
   display: block;
   font-size: 0.76rem;
   line-height: 1.4;
@@ -421,15 +371,15 @@
 }
 .servir-price > span {
   color: var(--servir-muted);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
 }
 .servir-whatsapp {
   align-items: center;
-  background: var(--servir-gold);
+  background: #8f263a;
   border-radius: 5px;
-  color: #18150f;
+  color: #fff;
   display: flex;
-  font-size: 0.87rem;
+  font-size: 0.875rem;
   font-weight: 600;
   gap: 8px;
   justify-content: center;
@@ -443,15 +393,15 @@
   font-size: 1.05rem;
 }
 .servir-whatsapp:hover {
-  background: #ffed61;
+  background: #721b2c;
 }
 .servir-details {
   align-items: center;
   background: transparent;
   border: 0;
-  color: #ddd;
+  color: #536457;
   display: flex;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   gap: 8px;
   justify-content: center;
   min-height: 36px;
@@ -478,7 +428,7 @@
 .servir-more button,
 .servir-empty button {
   align-items: center;
-  background: #b51623;
+  background: #8e283b;
   border: 1px solid #ff5360;
   border-radius: 5px;
   color: #fff;
@@ -513,7 +463,7 @@
 }
 .servir-manifesto summary {
   align-items: center;
-  color: #ddd;
+  color: #536457;
   cursor: pointer;
   display: flex;
   font-size: 0.84rem;
@@ -575,7 +525,7 @@
 }
 .servir-dialog-close {
   align-items: center;
-  background: #1c1c1c;
+  background: #f2f6ee;
   border: 1px solid #8b3039;
   border-radius: 50%;
   color: var(--servir-gold);
@@ -606,7 +556,7 @@
 }
 .servir-dialog-media > a {
   align-items: center;
-  background: #1c1c1c;
+  background: #f2f6ee;
   border: 1px solid #8b3039;
   border-radius: 50%;
   bottom: 12px;
@@ -631,39 +581,19 @@
   overflow-wrap: anywhere;
 }
 .servir-dialog-info > p {
-  color: #d0d0d0;
+  color: #435548;
   font-size: 1rem;
   line-height: 1.75;
   margin: 22px 0;
   white-space: pre-line;
 }
-@keyframes servir-entrada {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 @media (max-width: 900px) {
+  .servir-catalogo-adorno { display: none; }
   .servir-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 640px) {
-  .servir-brand {
-    gap: 9px;
-    padding: 84px 16px 18px;
-  }
-  .servir-logo {
-    width: 262px;
-  }
-  .servir-convite {
-    font-size: 0.94rem;
-    max-width: 290px;
-  }
   .servir-catalogo,
   .servir-anchor {
     scroll-margin-top: 92px;
@@ -680,6 +610,8 @@
   .servir-catalogo-heading h2 {
     font-size: 1.5rem;
     max-width: 240px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
   }
   .servir-campanha-label {
     font-size: 0.8rem;
@@ -714,6 +646,10 @@
   .servir-grid {
     gap: 12px;
   }
+  .servir-product::before {
+    background-size: 180px auto;
+    flex-basis: 20px;
+  }
   .servir-product-photo {
     height: 204px;
     padding: 8px;
@@ -742,12 +678,14 @@
     font-size: 1.08rem;
   }
   .servir-whatsapp {
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     gap: 5px;
     padding-inline: 6px;
+    background: #8f263a;
+    color: #fff;
   }
   .servir-details {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     gap: 6px;
   }
   .servir-dialog {
@@ -784,12 +722,11 @@
   }
   .servir-catalogo-heading h2 {
     font-size: 1.42rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .servir-logo {
-    animation: none;
-  }
   .servir-product,
   .servir-categorias button,
   .servir-details svg {
