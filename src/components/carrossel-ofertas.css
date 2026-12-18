@@ -1,0 +1,65 @@
+/* Faixas abertas, sem cards dentro de cards. Verde/vinho da campanha existente. */
+.natal-destaques { padding-block: 36px; }
+.natal-carrossel { --faixa: #03251b; min-width: 0; padding: 0; scroll-margin-top: 100px; }
+.natal-carrossel-heading { align-items: center; border-top: 3px solid #b69751; display: flex; gap: 18px; justify-content: space-between; margin-bottom: 18px; padding-top: 22px; }
+.natal-carrossel-titulos { min-width: 0; }
+.natal-carrossel-titulos > span { color: #865e20; display: block; font-size: .75rem; font-weight: 750; line-height: 1.5; margin-bottom: 6px; }
+.natal-carrossel-titulos h2 { color: #143b2c; font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
+.natal-carrossel-titulos p { color: #5e6d62; font-size: .875rem; line-height: 1.5; margin-top: 8px; }
+.natal-carrossel-nav { align-self: flex-end; display: flex; flex-shrink: 0; gap: 6px; }
+.natal-carrossel-nav button { align-items: center; background: transparent; border: 1px solid #b9c7ba; border-radius: 4px; color: #244b37; display: flex; height: 40px; justify-content: center; padding: 0; width: 40px; }
+.natal-carrossel-nav button:hover { background: #e0e8dc; border-color: #865e20; }
+.natal-carrossel-nav button:disabled { opacity: .45; cursor: default; }
+.natal-carrossel-trilha { display: grid; gap: 18px; grid-auto-columns: calc((100% - 54px) / 3.35); grid-auto-flow: column; list-style: none; margin: 0; overflow-x: auto; overscroll-behavior-x: contain; padding: 4px 2px 14px; scrollbar-width: thin; scrollbar-color: #9d8149 #e1e8dc; scroll-snap-type: x mandatory; }
+.natal-carrossel-trilha > li { min-width: 0; scroll-snap-align: start; }
+.natal-oferta { background: var(--faixa); border: 1px solid #c2cdbf; border-radius: 6px; color: #fff; display: flex; flex-direction: column; height: 100%; overflow: hidden; padding: 0; text-align: left; width: 100%; }
+.natal-oferta:hover { border-color: #b69751; }
+.natal-oferta-foto { background: #10231b; display: block; height: 232px; padding: 12px; position: relative; width: 100%; }
+.natal-oferta-foto--clara { background: #fff; }
+.natal-oferta-foto img { display: block; height: 100%; object-fit: contain; width: 100%; }
+.natal-oferta-ampliar { align-items: center; background: #12392de8; border: 1px solid #b69751; border-radius: 50%; bottom: 10px; color: #e6c77e; display: flex; height: 30px; justify-content: center; position: absolute; right: 10px; width: 30px; }
+.natal-oferta-ampliar svg { font-size: .75rem; }
+.natal-oferta-info { display: flex; flex: 1; flex-direction: column; gap: 7px; padding: 16px; width: 100%; }
+.natal-oferta-marca { color: #d9dfd4; font-size: .75rem; line-height: 1.4; }
+.natal-oferta-nome { font-size: 1rem; font-weight: 650; line-height: 1.4; min-height: 2.8em; overflow-wrap: anywhere; }
+.natal-oferta-valor { display: flex; flex-direction: column; gap: 3px; margin-top: auto; padding-top: 8px; }
+.natal-oferta-valor s { color: #c9d1c5; font-size: .875rem; }
+.natal-oferta-valor strong { color: #e6c77e; font-size: 1.6rem; line-height: 1.3; }
+.natal-oferta-valor small { color: #e5e8df; font-size: .875rem; line-height: 1.45; }
+.natal-carrossel-rodape { align-items: center; display: flex; font-size: .875rem; gap: 12px; justify-content: space-between; margin-top: 9px; }
+.natal-carrossel-rodape > span { color: #66715f; font-variant-numeric: tabular-nums; }
+.natal-carrossel-rodape a { color: #244b37; text-underline-offset: 4px; }
+.natal-precos-unicos { display: grid; gap: 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 36px; }
+.natal-precos-unicos .natal-carrossel-titulos h2 { font-size: 1.6rem; }
+.natal-precos-unicos .natal-carrossel-trilha { grid-auto-columns: 67%; }
+.natal-precos-unicos .natal-carrossel-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+.natal-precos-unicos .natal-carrossel-nav { align-self: flex-start; }
+.natal-carrossel--vinho { --faixa: #652032; }
+.natal-carrossel--vinho .natal-carrossel-heading { border-color: #8f263a; }
+.natal-carrossel--vinho .natal-carrossel-titulos h2 { color: #742236; }
+/* Colecoes separam os novos lotes sem substituir as categorias anteriores. */
+.servir-colecoes { border-bottom: 1px solid #cbd5cb; display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 18px; padding-bottom: 10px; }
+.servir-colecoes button { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: #596b5b; font-size: .875rem; min-height: 44px; padding: 8px 0; }
+.servir-colecoes button[aria-pressed="true"] { border-bottom-color: #8f263a; color: #173d2e; font-weight: 750; }
+.servir-product-photo--clara { background: #fff; }
+.servir-dialog-aviso { color: #5e6d62; display: block; font-size: .75rem; line-height: 1.5; margin-top: 10px; }
+@media (max-width: 900px) {
+  .natal-carrossel-trilha { grid-auto-columns: calc((100% - 36px) / 2.3); }
+  .natal-precos-unicos { gap: 24px; }
+  .natal-precos-unicos .natal-carrossel-trilha { grid-auto-columns: 88%; }
+}
+@media (max-width: 640px) {
+  .natal-destaques { padding-block: 26px; }
+  .natal-carrossel-heading { align-items: flex-start; flex-direction: column; gap: 14px; padding-top: 18px; }
+  .natal-carrossel-titulos h2 { font-size: 1.65rem; }
+  .natal-carrossel-nav { align-self: flex-start; }
+  .natal-carrossel-nav button { height: 44px; width: 44px; }
+  .natal-carrossel-trilha { gap: 12px; grid-auto-columns: 82%; }
+  .natal-oferta-foto { height: 244px; }
+  .natal-precos-unicos { gap: 30px; grid-template-columns: minmax(0, 1fr); margin-top: 30px; }
+  .natal-precos-unicos .natal-carrossel-trilha { grid-auto-columns: 82%; }
+  .servir-colecoes { gap: 2px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .natal-carrossel-trilha { scroll-behavior: auto; }
+}

@@ -255,3 +255,32 @@ As fotos otimizadas e a logo com transparência ficam em
   completo. As coleções Professores e Kids mostram somente o público escolhido.
 - `CampanhaLegado.jsx` e `campanha-legado.css`: versão anterior e código do Clube
   preservados para consulta. Esses arquivos não são carregados na página atual.
+## Novos presentes de Natal
+
+**Para trocar os novos nomes, legendas e precos, edite `natalCatalogo.json`.**
+Os 55 registros de `servirDirecaoCatalogo.json` nao foram regravados. O modulo
+`catalogoAtual.mjs` combina os dois arquivos: 120 ofertas, sendo 65 novas.
+
+- `collection`: `presentes-natal` (17 cestas/boxes), `preco-99` (8 kits),
+  `arabes-197` (4 selecoes) ou `kits-prontos` (36 estojos).
+- Kits prontos usam o texto da arte e o preco escrito abaixo dela no Word.
+  Codigos foram omitidos. Fotos mostram somente a area do produto; originais
+  continuam no Word. `illustrative` exibe o aviso na janela de detalhes.
+- Os oito kits sem valor estao listados em `natal-pendencias.md`, fora da vitrine
+  por solicitacao da loja. O Kiss Me Cabernet repetido no Word entra uma vez.
+- `DestaquesNatal.jsx` apresenta oportunidades e duas faixas de preco unico.
+  A selecao de oportunidades fica em `catalogoAtual.mjs`; precos sempre vem
+  do cadastro, sem duplicacao. Pix/especie aplica-se somente aos kits da faixa
+  R$ 99,99 e aos fones que ja tinham essa condicao. Arabes sao R$ 197,99 cada.
+- `CarrosselOfertas.jsx` avanca um item a cada 5,5 segundos e volta ao inicio.
+  Pausa com toque, foco, mouse, modal aberto, aba oculta, fora da tela ou modo
+  de movimento reduzido. Ha botoes de pausa/retomada e navegacao manual.
+- `carrossel-ofertas.css` isola o layout da regra global de padding de `section`.
+  Fotos usam `object-fit: contain`; nao recortar produtos em telas pequenas.
+- Imagens WebP maior e miniatura: `public/campanhas/aniversario-natal/produtos/`.
+- Importador do lote: `scripts/importar-produtos-natal.py`. Ele reconstroi apenas
+  `natalCatalogo.json`; nao execute apos corrigir o JSON sem revisar suas edicoes.
+
+Verificacao: `node scripts/verificar-natal.mjs`,
+`node scripts/verificar-catalogo-servir.mjs` e `npm run build -- --configLoader runner`.
+

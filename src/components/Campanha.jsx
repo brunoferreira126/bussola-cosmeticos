@@ -13,14 +13,15 @@ import {
   FaTint,
   FaWhatsapp,
 } from "react-icons/fa";
-import produtos from "../data/servirDirecaoCatalogo.json";
+import { COLECOES, produtos } from "../data/catalogoAtual.mjs";
 import AberturaCelebracao from "./AberturaCelebracao";
-import PresentesCelebracao from "./PresentesCelebracao";
+import DestaquesNatal from "./DestaquesNatal";
 import { CAMPANHA } from "../data/campanhaAtual.mjs";
 import "./campanha.css";
 
 // CAMPANHA ATIVA: ANIVERSARIO & NATAL. Datas e selecao: campanhaAtual.mjs.
-// Nomes, precos, legendas e fotos: src/data/servirDirecaoCatalogo.json.
+// Catalogo combinado: catalogoAtual.mjs; novos produtos: natalCatalogo.json.
+// As 55 ofertas anteriores continuam intactas em servirDirecaoCatalogo.json.
 // O nome historico do arquivo e os caminhos das fotos foram preservados.
 // A vitrine usa categorias; os dados originais dos produtos nao sao alterados.
 const WHATSAPP = "5585984241536";
@@ -34,7 +35,7 @@ const CATEGORIAS = [
 ];
 
 // IDs do catalogo, na ordem da primeira vitrine. Nenhuma oferta e duplicada.
-const DESTAQUES = new Map([55, 41, 21, 32, 34, 24, 43].map((id, ordem) => [id, ordem]));
+const DESTAQUES = new Map([95, 91, 73, 81, 56, 93, 55, 41, 21, 32, 34, 24, 43].map((id, ordem) => [id, ordem]));
 const ordemDestaque = (item) => DESTAQUES.get(item.numero) ?? DESTAQUES.size;
 
 const PERFIS = [
@@ -60,6 +61,7 @@ function linkWhatsApp(produto) {
 
 export default function Campanha() {
   const [categoria, setCategoria] = useState("todas");
+  const [colecao, setColecao] = useState("todas");
   const [busca, setBusca] = useState("");
   const [perfil, setPerfil] = useState("");
   const [limite, setLimite] = useState(ITENS_POR_PAGINA);
@@ -73,6 +75,7 @@ export default function Campanha() {
     const termo = normalizarBusca(busca.trim());
     return produtos
       .filter((item) =>
+        (colecao === "todas" || item.collection === colecao) &&
         (categoria === "todas" || item.category === categoria) &&
         (!termo || normalizarBusca(
           [item.title, item.brand, item.summary, item.description].join(" "),
@@ -84,7 +87,7 @@ export default function Campanha() {
           : 0;
         return prioridade || ordemDestaque(a) - ordemDestaque(b);
       });
-  }, [categoria, busca, perfil]);
+  }, [categoria, colecao, busca, perfil]);
 
   // O dialog nativo contem o foco e aceita Escape. O fundo nao rola enquanto
   // ele esta aberto; ao fechar, o foco e devolvido ao card que o abriu.
@@ -107,6 +110,7 @@ export default function Campanha() {
   }
 
   function limparFiltros() {
+    setColecao("todas");
     setCategoria("todas");
     setBusca("");
     setPerfil("");
@@ -121,6 +125,8 @@ export default function Campanha() {
   const visiveis = resultados.slice(0, limite);
   const tituloResultados = busca.trim()
     ? "Resultados da busca"
+    : colecao !== "todas"
+      ? COLECOES.find(({ value }) => value === colecao).label
     : categoria !== "todas"
       ? CATEGORIAS.find(({ value }) => value === categoria).label
       : perfil || limite > ITENS_POR_PAGINA
@@ -130,6 +136,7 @@ export default function Campanha() {
   return (
     <section className="servir-page" id="campanha">
       <AberturaCelebracao />
+      <DestaquesNatal onAbrirProduto={abrirProduto} suspenso={Boolean(produtoAberto)} />
 
       <div className="servir-catalogo" id="catalogo-celebracao">
         {/* Links ja compartilhados continuam chegando ao mesmo catalogo. */}
@@ -155,6 +162,16 @@ export default function Campanha() {
         </div>
 
         <div className="servir-conteudo servir-catalogo-corpo">
+          {/* Colecoes do Word; escolher uma limpa a categoria para nao esconder
+              os kits atras de um filtro anterior de perfumes ou acessorios. */}
+          <div className="servir-colecoes" role="group" aria-label="Coleções de Natal">
+            {COLECOES.map(({ value, label }) => (
+              <button key={value} type="button" aria-pressed={colecao === value}
+                onClick={() => { setColecao(value); setCategoria("todas"); setLimite(ITENS_POR_PAGINA); }}>
+                {label}
+              </button>
+            ))}
+          </div>
           <div
             className="servir-categorias"
             role="group"
@@ -225,7 +242,7 @@ export default function Campanha() {
 
           <div className="servir-resultados" aria-live="polite">
             <h3>{tituloResultados}</h3>
-              {(categoria !== "todas" || busca.trim()) && (
+              {(colecao !== "todas" || categoria !== "todas" || busca.trim()) && (
                 <span>
                   {resultados.length}{" "}
                   {resultados.length === 1 ? "opção" : "opções"}
@@ -233,12 +250,12 @@ export default function Campanha() {
               )}
           </div>
           <div className="servir-grid">
-            {visiveis.map((produto, index) => (
+            {visiveis.map((produto) => (
               <Fragment key={produto.numero}>
               <article className="servir-product">
                 <button
                   type="button"
-                  className="servir-product-photo"
+                  className={`servir-product-photo${produto.illustrative ? " servir-product-photo--clara" : ""}`}
                   aria-label={`Ver detalhes de ${produto.title}`}
                   onClick={() => abrirProduto(produto)}
                 >
@@ -307,11 +324,6 @@ export default function Campanha() {
                   </button>
                 </div>
               </article>
-              {/* Uma pausa visual depois de seis itens, dentro do catalogo.
-                  Filtros e busca focam os resultados, sem propagandas alheias. */}
-              {index === ITENS_POR_PAGINA - 1 && categoria === "todas" && !busca.trim() && !perfil && (
-                <PresentesCelebracao onAbrirProduto={abrirProduto} />
-              )}
               </Fragment>
             ))}
           </div>
@@ -414,6 +426,7 @@ export default function Campanha() {
                 <span>{produtoAberto.priceNote}</span>
               </div>
               <p>{produtoAberto.description}</p>
+              {produtoAberto.illustrative && <small className="servir-dialog-aviso">Imagem ilustrativa do kit. Consulte a disponibilidade com nossa equipe.</small>}
               <a
                 href={linkWhatsApp(produtoAberto)}
                 target="_blank"

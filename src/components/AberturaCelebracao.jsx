@@ -70,7 +70,7 @@ export default function AberturaCelebracao() {
         </div>
         <p className="celebracao-convite">Um ano com você.<br /> Um Natal para presentear.</p>
         <ContagemAniversario />
-        <a className="celebracao-cta" href="#catalogo-celebracao"><FaGift aria-hidden="true" /> Escolher meu presente</a>
+        <a className="celebracao-cta" href="#oportunidades-natal"><FaGift aria-hidden="true" /> Escolher meu presente</a>
       </div>
       {/* Adorno tem espaco proprio, sem cobrir o contador ou o botao. */}
       <div className="celebracao-guirlanda" aria-hidden="true" />
