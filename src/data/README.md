@@ -268,7 +268,14 @@ Os 55 registros de `servirDirecaoCatalogo.json` nao foram regravados. O modulo
   continuam no Word. `illustrative` exibe o aviso na janela de detalhes.
 - Os oito kits sem valor estao listados em `natal-pendencias.md`, fora da vitrine
   por solicitacao da loja. O Kiss Me Cabernet repetido no Word entra uma vez.
-- `DestaquesNatal.jsx` apresenta oportunidades e duas faixas de preco unico.
+- `DestaquesNatal.jsx` abre com os 36 kits prontos e depois apresenta as
+  oportunidades e duas faixas de preco unico. O atalho "Ver todos os 36 kits"
+  seleciona a colecao no catalogo e limpa busca, categoria e perfil anteriores.
+  A abertura da campanha leva diretamente a essa primeira secao.
+- `catalogoAtual.mjs` mantem os 65 produtos novos antes dos 55 antigos.
+  `compararNovidades` preserva essa prioridade mesmo com uma curadoria antiga.
+  O guia de perfil tem prioridade sobre a recencia: entre opcoes do mesmo
+  perfil, as novas aparecem primeiro. Nenhum produto e removido ou duplicado.
   A selecao de oportunidades fica em `catalogoAtual.mjs`; precos sempre vem
   do cadastro, sem duplicacao. Pix/especie aplica-se somente aos kits da faixa
   R$ 99,99 e aos fones que ja tinham essa condicao. Arabes sao R$ 197,99 cada.

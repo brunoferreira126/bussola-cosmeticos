@@ -13,7 +13,7 @@ import {
   FaTint,
   FaWhatsapp,
 } from "react-icons/fa";
-import { COLECOES, produtos } from "../data/catalogoAtual.mjs";
+import { COLECOES, compararNovidades, produtos } from "../data/catalogoAtual.mjs";
 import AberturaCelebracao from "./AberturaCelebracao";
 import DestaquesNatal from "./DestaquesNatal";
 import { CAMPANHA } from "../data/campanhaAtual.mjs";
@@ -70,7 +70,8 @@ export default function Campanha() {
   const origemDoFoco = useRef(null);
 
   // Categoria e busca filtram. O guia muda a prioridade sem ocultar ofertas.
-  // Empates preservam a curadoria inicial e depois a ordem do catalogo.
+  // Dentro de cada perfil, todas as novidades vem antes dos produtos antigos;
+  // so depois a curadoria e a ordem do Word resolvem os empates.
   const resultados = useMemo(() => {
     const termo = normalizarBusca(busca.trim());
     return produtos
@@ -85,7 +86,7 @@ export default function Campanha() {
         const prioridade = perfil
           ? Number(b.profiles.includes(perfil)) - Number(a.profiles.includes(perfil))
           : 0;
-        return prioridade || ordemDestaque(a) - ordemDestaque(b);
+        return prioridade || compararNovidades(a, b) || ordemDestaque(a) - ordemDestaque(b);
       });
   }, [categoria, colecao, busca, perfil]);
 
@@ -122,6 +123,12 @@ export default function Campanha() {
     setProdutoAberto(produto);
   }
 
+  function verKitsProntos() {
+    // O atalho leva a colecao inteira, sem herdar busca/categoria incompatível.
+    limparFiltros();
+    setColecao("kits-prontos");
+  }
+
   const visiveis = resultados.slice(0, limite);
   const tituloResultados = busca.trim()
     ? "Resultados da busca"
@@ -136,7 +143,7 @@ export default function Campanha() {
   return (
     <section className="servir-page" id="campanha">
       <AberturaCelebracao />
-      <DestaquesNatal onAbrirProduto={abrirProduto} suspenso={Boolean(produtoAberto)} />
+      <DestaquesNatal onAbrirProduto={abrirProduto} onVerKits={verKitsProntos} suspenso={Boolean(produtoAberto)} />
 
       <div className="servir-catalogo" id="catalogo-celebracao">
         {/* Links ja compartilhados continuam chegando ao mesmo catalogo. */}
@@ -252,7 +259,7 @@ export default function Campanha() {
           <div className="servir-grid">
             {visiveis.map((produto) => (
               <Fragment key={produto.numero}>
-              <article className="servir-product">
+              <article className="servir-product" data-produto-id={produto.numero}>
                 <button
                   type="button"
                   className={`servir-product-photo${produto.illustrative ? " servir-product-photo--clara" : ""}`}

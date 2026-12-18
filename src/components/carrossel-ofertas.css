@@ -1,6 +1,7 @@
 /* Faixas abertas, sem cards dentro de cards. Verde/vinho da campanha existente. */
 .natal-destaques { padding-block: 36px; }
 .natal-carrossel { --faixa: #03251b; min-width: 0; padding: 0; scroll-margin-top: 100px; }
+.natal-destaques > .natal-carrossel + .natal-carrossel { margin-top: 36px; }
 .natal-carrossel-heading { align-items: center; border-top: 3px solid #b69751; display: flex; gap: 18px; justify-content: space-between; margin-bottom: 18px; padding-top: 22px; }
 .natal-carrossel-titulos { min-width: 0; }
 .natal-carrossel-titulos > span { color: #865e20; display: block; font-size: .75rem; font-weight: 750; line-height: 1.5; margin-bottom: 6px; }

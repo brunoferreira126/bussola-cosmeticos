@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { compararNovidades, kitsProntos, produtos } from "../src/data/catalogoAtual.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ler = (name) => JSON.parse(readFileSync(path.join(root, "src/data", name), "utf8"));
@@ -31,8 +32,17 @@ for (const [colecao, quantidade, valor] of [["preco-99", 8, 9999], ["arabes-197"
 const kits = natal.filter((p) => p.collection === "kits-prontos");
 assert.equal(kits.length, 36);
 assert.ok(kits.every((p) => p.illustrative && p.priceNote === "o kit"));
+// Testa os exports reais da vitrine: todo o lote novo antes do catalogo antigo.
+// Mesmo recebendo a ordem inversa, o comparador mantem as 65 novidades primeiro.
+assert.deepEqual(produtos.slice(0, 65).map((p) => p.numero), natal.map((p) => p.numero));
+assert.deepEqual(kitsProntos.map((p) => p.numero), kits.map((p) => p.numero));
+const novosIds = new Set(natal.map((p) => p.numero));
+const priorizados = [...antigos, ...natal].sort(compararNovidades);
+assert.ok(priorizados.slice(0, 65).every((p) => novosIds.has(p.numero)));
+assert.ok(priorizados.slice(65).every((p) => !novosIds.has(p.numero)));
+assert.equal(new Set(priorizados.map((p) => p.numero)).size, 120);
 assert.equal(natal.filter((p) => p.sourceImage === "image11.png").length, 1);
 assert.equal(natal.find((p) => p.sourceImage === "image67.png").priceValue, 38699);
 assert.equal(natal.find((p) => p.sourceImage === "image28.png").priceValue, 6999);
 assert.equal(natal.find((p) => p.sourceImage === "image73.png").priceValue, 16999);
-console.log("OK: 120 ofertas, 65 novas, 8 pendencias excluidas, kits e precos unicos conferidos.");
+console.log("OK: 120 ofertas preservadas, 65 novidades primeiro, 36 kits prontos e precos conferidos.");

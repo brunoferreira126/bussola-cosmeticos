@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { FaChevronLeft, FaChevronRight, FaExpand, FaPause, FaPlay } from "react-icons/fa";
 import "./carrossel-ofertas.css";
 
-// O mesmo controle atende oportunidades e as duas faixas de preco unico.
+// O mesmo controle atende kits, oportunidades e as faixas de preco unico.
 // O movimento e progressivo (um produto por vez); as fotos nunca sao cortadas.
-export default function CarrosselOfertas({ id, titulo, chamada, condicao, produtos, onAbrirProduto, suspenso = false, tom = "verde" }) {
+export default function CarrosselOfertas({ id, titulo, chamada, condicao, produtos, onAbrirProduto, onVerTodos, verTodosLabel = "Ver catálogo completo", suspenso = false, tom = "verde" }) {
   const trilha = useRef(null);
   const secao = useRef(null);
   const [indice, setIndice] = useState(0);
@@ -109,7 +109,7 @@ export default function CarrosselOfertas({ id, titulo, chamada, condicao, produt
           </li>
         ))}
       </ul>
-      <div className="natal-carrossel-rodape"><span aria-hidden="true">{String(Math.min(indice + 1, produtos.length)).padStart(2, "0")} / {String(produtos.length).padStart(2, "0")}</span><a href="#catalogo-celebracao">Ver catálogo completo</a></div>
+      <div className="natal-carrossel-rodape"><span aria-hidden="true">{String(Math.min(indice + 1, produtos.length)).padStart(2, "0")} / {String(produtos.length).padStart(2, "0")}</span><a href="#catalogo-celebracao" onClick={onVerTodos}>{verTodosLabel}</a></div>
     </section>
   );
 }

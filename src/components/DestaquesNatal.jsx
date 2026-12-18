@@ -1,11 +1,14 @@
-import { arabes197, oportunidades, presentes99 } from "../data/catalogoAtual.mjs";
+import { arabes197, kitsProntos, oportunidades, presentes99 } from "../data/catalogoAtual.mjs";
 import CarrosselOfertas from "./CarrosselOfertas";
 
-// Tres vitrines com a mesma fonte de dados do catalogo e da janela de detalhes.
+// Kits em primeiro plano, usando os mesmos dados do catalogo e dos detalhes.
 // Os precos unicos pertencem apenas aos itens explicitamente agrupados no Word.
-export default function DestaquesNatal({ onAbrirProduto, suspenso }) {
+export default function DestaquesNatal({ onAbrirProduto, onVerKits, suspenso }) {
   return (
     <div className="natal-destaques servir-conteudo">
+      <CarrosselOfertas id="presentes-prontos-natal" titulo="Kits prontos para presentear." chamada="UM PRESENTE COMPLETO. UM GESTO ESPECIAL."
+        produtos={kitsProntos} onAbrirProduto={onAbrirProduto} suspenso={suspenso}
+        verTodosLabel={`Ver todos os ${kitsProntos.length} kits`} onVerTodos={onVerKits} />
       <CarrosselOfertas id="oportunidades-natal" titulo="Pequenos preços. Grandes gestos." chamada="OPORTUNIDADES PARA PRESENTEAR"
         produtos={oportunidades} onAbrirProduto={onAbrirProduto} suspenso={suspenso} />
       <div className="natal-precos-unicos">

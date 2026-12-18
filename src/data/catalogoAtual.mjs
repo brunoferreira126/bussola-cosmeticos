@@ -1,10 +1,19 @@
-import anteriores from "./servirDirecaoCatalogo.json";
-import natal from "./natalCatalogo.json";
+import anteriores from "./servirDirecaoCatalogo.json" with { type: "json" };
+import natal from "./natalCatalogo.json" with { type: "json" };
 
 // As 55 ofertas antigas permanecem no arquivo original, sem alteracoes.
 // Novos nomes, legendas, valores e colecoes sao mantidos em natalCatalogo.json.
-export const produtos = [...anteriores, ...natal];
+// A ordem de base favorece o lote novo, inclusive quando nao ha filtro ativo.
+export const produtos = [...natal, ...anteriores];
 export const produtoPorId = new Map(produtos.map((produto) => [produto.numero, produto]));
+export const kitsProntos = natal.filter((produto) => produto.collection === "kits-prontos");
+const novosIds = new Set(natal.map((produto) => produto.numero));
+
+// Desempate compartilhado pela vitrine: novidade antes de oferta anterior.
+// O guia de perfil e aplicado primeiro em Campanha.jsx, sem esconder produtos.
+export function compararNovidades(a, b) {
+  return Number(novosIds.has(b.numero)) - Number(novosIds.has(a.numero));
+}
 
 // Curadoria comercial explicita: preco baixo nao significa desconto inventado.
 // Para trocar as oportunidades, altere os IDs, nunca replique os valores aqui.
