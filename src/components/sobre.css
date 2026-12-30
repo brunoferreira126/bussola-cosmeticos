@@ -1,0 +1,234 @@
+.sobre {
+  position: relative;
+  background: #000;
+  padding: 140px 40px;
+  overflow: hidden;
+}
+
+/* PARTÍCULAS DOURADAS (EFEITO CINEMA) */
+.sobre::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 40%, rgba(255, 200, 120, 0.12), transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(255, 200, 120, 0.1), transparent 45%);
+  z-index: 1;
+}
+
+/* LINHA DOURADA */
+.sobre-divider {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  width: 70%;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(230, 184, 92, 0.8),
+    transparent
+  );
+  z-index: 2;
+}
+
+/* CONTAINER */
+.sobre-container {
+  position: relative;
+  z-index: 3;
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* IMAGEM */
+.sobre-visual {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sobre-visual img {
+  width: 100%;
+  display: block;
+  filter: contrast(1.05) brightness(0.95);
+  box-shadow: 0 40px 100px rgba(0,0,0,.85);
+}
+
+/* Glow dourado */
+.sobre-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 30%, rgba(241,209,138,.25), transparent 60%);
+  pointer-events: none;
+}
+
+/* TEXTO */
+.sobre-text h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.6rem;
+  color: #f1d18a;
+  margin-bottom: 30px;
+}
+
+.sobre-text p {
+  color: #ddd;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+/* TEXTO DE DESTAQUE */
+.sobre-intro {
+  font-size: 1.2rem;
+  color: #f1d18a;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+/* LISTA */
+.sobre-lista {
+  list-style: none;
+  padding: 0;
+  margin: 30px 0;
+}
+
+.sobre-lista li {
+  margin-bottom: 12px;
+  color: #ddd;
+}
+
+/* HIGHLIGHTS (ITENS DESTACADOS) */
+.sobre-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+.sobre-highlights span {
+  background: rgba(241, 209, 138, 0.08);
+  border: 1px solid rgba(241, 209, 138, 0.25);
+  color: #f1d18a;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  backdrop-filter: blur(6px);
+}
+/* TEXTO FINAL */
+.sobre-fecho {
+  margin-top: 25px;
+  font-style: italic;
+  color: #ccc;
+}
+
+/* BOTÃO */
+.sobre .btn-gold {
+  display: inline-block;
+  margin-top: 30px;
+  background: linear-gradient(
+    135deg,
+    #f6e3a1,
+    #d4a94f,
+    #b98a2c
+  );
+  color: #111;
+  padding: 14px 34px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow:
+    0 10px 30px rgba(241, 209, 138, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sobre .btn-gold:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 16px 40px rgba(241, 209, 138, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* ===========================
+   ANIMAÇÃO DE ENTRADA
+=========================== */
+
+.sobre-visual,
+.sobre-text  {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s ease;
+}
+
+.sobre.visible .sobre-visual {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sobre.visible .sobre-text {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+/* ===========================
+   RESPONSIVO
+=========================== */
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .sobre-container {
+    gap: 60px;
+  }
+
+  .sobre-text h2 {
+    font-size: 2.3rem;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .sobre {
+    padding: 100px 20px;
+  }
+
+  .sobre-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 50px;
+  }
+
+  .sobre-image img {
+    max-width: 90%;
+    margin: auto;
+  }
+
+  .sobre-text h2 {
+    font-size: 2rem;
+  }
+
+  .sobre-text p {
+    font-size: 1rem;
+  }
+
+  .sobre .btn-gold {
+    margin: 30px auto 0;
+  }
+}
+
+/* MOBILE PEQUENO */
+@media (max-width: 480px) {
+  .sobre-text h2 {
+    font-size: 1.8rem;
+  }
+
+  .sobre-text p {
+    font-size: 0.95rem;
+  }
+}

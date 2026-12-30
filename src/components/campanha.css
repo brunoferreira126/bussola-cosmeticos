@@ -1,0 +1,716 @@
+/* ROTA DA VIRADA
+   Marfim, dourado e marrom da arte da loja; fotos originais preservadas.
+   Classes historicas mantidas para isolar a mudanca das campanhas arquivadas. */
+.servir-page {
+  /* Paleta centralizada: altere aqui para manter cards e leitura coerentes. */
+  --servir-ink: #34291f;
+  --servir-muted: #756453;
+  --servir-gold: #925810;
+  --servir-red: #9b652a;
+  --servir-border: #e2d4c1;
+  --servir-surface: #ffffff;
+  --servir-photo: #25211d;
+  background: #fffcf8;
+  color: var(--servir-ink);
+  color-scheme: light;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  padding: 0;
+  width: 100%;
+}
+.servir-page *,
+.servir-page *::before,
+.servir-page *::after {
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+.servir-page :is(button, input, select) {
+  font: inherit;
+}
+.servir-page button {
+  cursor: pointer;
+}
+.servir-page :is(button, a, input, select):focus-visible {
+  outline: 3px solid var(--servir-gold);
+  outline-offset: 4px;
+}
+.servir-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Faixa em largura total; controles e produtos usam o mesmo alinhamento. */
+.servir-catalogo {
+  position: relative;
+  scroll-margin-top: 96px;
+}
+.servir-anchor {
+  position: absolute;
+  top: 0;
+  scroll-margin-top: 96px;
+}
+.servir-conteudo {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding-inline: 24px;
+}
+.servir-vitrine-faixa {
+  background: #f4e9d9;
+  border-bottom: 2px solid var(--servir-red);
+  color: var(--servir-ink);
+}
+.servir-catalogo-heading {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  min-height: 94px;
+  padding-block: 16px;
+}
+.servir-eyebrow {
+  color: var(--servir-gold);
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.servir-catalogo-heading h2 {
+  font-size: 2.15rem;
+  font-weight: 500;
+  line-height: 1.15;
+  font-family: Georgia, "Times New Roman", serif;
+}
+.servir-campanha-label {
+  align-items: center;
+  border-left: 1px solid #c8a97d;
+  color: var(--servir-muted);
+  display: flex;
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  gap: 8px;
+  padding-left: 16px;
+}
+.servir-catalogo-corpo {
+  padding-block: 20px 48px;
+}
+.servir-categorias {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+.servir-categorias button {
+  align-items: center;
+  background: var(--servir-surface);
+  border: 1px solid var(--servir-border);
+  border-radius: 6px;
+  color: var(--servir-ink);
+  display: flex;
+  font-size: 0.86rem;
+  font-weight: 650;
+  gap: 8px;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 0;
+  padding: 6px 8px;
+  text-align: center;
+  transition: color 160ms, border-color 160ms, background 160ms;
+}
+.servir-categorias svg {
+  color: var(--servir-gold);
+  flex-shrink: 0;
+}
+.servir-categorias button:hover {
+  border-color: var(--servir-gold);
+}
+.servir-categorias button[aria-pressed="true"] {
+  background: #684327;
+  border-color: #684327;
+  color: #fff;
+}
+.servir-categorias button[aria-pressed="true"] svg {
+  color: inherit;
+}
+.servir-tools {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-bottom: 22px;
+}
+.servir-field {
+  align-items: center;
+  background: var(--servir-surface);
+  border: 1px solid var(--servir-border);
+  border-radius: 6px;
+  display: flex;
+  gap: 10px;
+  min-height: 48px;
+  min-width: 0;
+  padding: 0 13px;
+}
+.servir-field > svg {
+  color: var(--servir-gold);
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+.servir-field input,
+.servir-field select {
+  background: transparent;
+  border: 0;
+  color: var(--servir-ink);
+  flex: 1;
+  font-size: 1rem;
+  min-height: 46px;
+  min-width: 0;
+  padding: 0;
+  width: 100%;
+}
+.servir-field input::placeholder {
+  color: var(--servir-muted);
+}
+.servir-field:focus-within {
+  outline: 2px solid var(--servir-gold);
+  outline-offset: 2px;
+}
+.servir-field input:focus-visible,
+.servir-field select:focus-visible {
+  outline: none;
+}
+.servir-guide {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.servir-guide .servir-field {
+  background: #fbf1e3;
+  border-color: #d5b88f;
+  flex: 1;
+}
+.servir-guide select {
+  color: #684327;
+  font-weight: 650;
+}
+.servir-clear {
+  align-items: center;
+  background: var(--servir-surface);
+  border: 1px solid var(--servir-border);
+  border-radius: 6px;
+  color: var(--servir-gold);
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  width: 44px;
+}
+.servir-resultados {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.servir-resultados h3 {
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+.servir-resultados > span {
+  color: var(--servir-muted);
+  font-size: 0.78rem;
+}
+
+/* Miniaturas leves carregam sob demanda; a foto maior abre nos detalhes.
+   A area reservada e object-fit: contain preservam a foto inteira sem saltos. */
+.servir-grid {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.servir-product {
+  background: var(--servir-surface);
+  border: 1px solid var(--servir-border);
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  transition:
+    box-shadow 180ms,
+    border-color 180ms;
+}
+.servir-product:hover {
+  border-color: var(--servir-red);
+  box-shadow: 0 8px 24px #482f1214;
+}
+/* Acabamento metalico discreto, sem downloads nem enfeites sobre a foto. */
+.servir-product::before {
+  background: linear-gradient(90deg, #9b652a, #efd291, #b37b30);
+  content: "";
+  display: block;
+  flex: 0 0 3px;
+  width: 100%;
+}
+.servir-product-photo {
+  background: var(--servir-photo);
+  border: 0;
+  display: grid;
+  height: 280px;
+  padding: 14px;
+  place-items: center;
+  position: relative;
+  width: 100%;
+}
+.servir-product-photo img {
+  display: block;
+  height: 100%;
+  max-height: 252px;
+  max-width: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+.servir-discount {
+  background: #684327;
+  border: 1px solid #bd945b;
+  border-radius: 3px;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 650;
+  left: 10px;
+  padding: 5px 8px;
+  position: absolute;
+  top: 10px;
+  z-index: 1;
+}
+.servir-photo-action {
+  align-items: center;
+  background: #2d241ee8;
+  border: 1px solid #b78d54;
+  border-radius: 50%;
+  bottom: 10px;
+  color: #ead197;
+  display: flex;
+  height: 30px;
+  justify-content: center;
+  position: absolute;
+  right: 10px;
+  width: 30px;
+}
+.servir-photo-action svg {
+  font-size: 0.73rem;
+}
+.servir-product-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 18px;
+}
+.servir-product-brand {
+  color: var(--servir-muted);
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+.servir-product-info h4 {
+  color: var(--servir-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  min-height: 2.8em;
+  overflow-wrap: anywhere;
+}
+.servir-price-block {
+  margin-top: auto;
+  padding-top: 4px;
+}
+.servir-old-price {
+  color: var(--servir-muted);
+  display: block;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  min-height: 1.4em;
+}
+.servir-price {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+  line-height: 1.3;
+}
+.servir-price strong {
+  color: var(--servir-gold);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.servir-price > span {
+  color: var(--servir-muted);
+  font-size: 0.8rem;
+}
+.servir-whatsapp {
+  align-items: center;
+  background: #684327;
+  border-radius: 5px;
+  color: #fff;
+  display: flex;
+  font-size: 0.875rem;
+  font-weight: 600;
+  gap: 8px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  text-align: center;
+  text-decoration: none;
+}
+.servir-whatsapp svg {
+  flex-shrink: 0;
+  font-size: 1.05rem;
+}
+.servir-whatsapp:hover {
+  background: #4a2f1b;
+}
+.servir-details {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--servir-muted);
+  display: flex;
+  font-size: 0.875rem;
+  gap: 8px;
+  justify-content: center;
+  min-height: 36px;
+  padding: 5px;
+}
+.servir-details svg {
+  font-size: 0.65rem;
+  transition: transform 160ms;
+}
+.servir-details:hover svg {
+  transform: translateX(3px);
+}
+.servir-more {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 0;
+}
+.servir-more > span {
+  color: var(--servir-muted);
+  font-size: 0.77rem;
+}
+.servir-more button,
+.servir-empty button {
+  align-items: center;
+  background: #684327;
+  border: 1px solid #bd945b;
+  border-radius: 5px;
+  color: #fff;
+  display: inline-flex;
+  font-size: 0.9rem;
+  font-weight: 600;
+  gap: 14px;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 28px;
+}
+.servir-empty {
+  padding: 45px 16px;
+  text-align: center;
+}
+.servir-empty h3 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+.servir-empty p {
+  color: var(--servir-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin: 14px auto 24px;
+  max-width: 430px;
+}
+/* A historia da campanha pode ser expandida, sem atrasar a compra. */
+.servir-manifesto {
+  border-bottom: 1px solid var(--servir-border);
+  border-top: 1px solid var(--servir-border);
+  margin-top: 22px;
+}
+.servir-manifesto summary {
+  align-items: center;
+  color: var(--servir-muted);
+  cursor: pointer;
+  display: flex;
+  font-size: 0.84rem;
+  gap: 20px;
+  justify-content: space-between;
+  line-height: 1.5;
+  list-style: none;
+  min-height: 64px;
+  padding: 16px 0;
+}
+.servir-manifesto summary::-webkit-details-marker {
+  display: none;
+}
+.servir-manifesto summary svg {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+}
+.servir-manifesto[open] summary svg {
+  transform: rotate(180deg);
+}
+.servir-manifesto > div {
+  max-width: 760px;
+  padding: 6px 0 28px;
+}
+.servir-manifesto h3 {
+  font-size: 1.1rem;
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+.servir-manifesto p {
+  color: var(--servir-muted);
+  font-size: 0.9rem;
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+
+/* Modal: foto inteira e leitura independente. As trilhas com minimo zero
+   permitem que o texto role sem extrapolar a tela, inclusive no iPhone. */
+.servir-dialog {
+  background: var(--servir-surface);
+  border: 1px solid #b78d54;
+  border-radius: 8px;
+  color: var(--servir-ink);
+  margin: auto;
+  max-height: calc(100dvh - 32px);
+  max-width: calc(100% - 32px);
+  overflow: hidden;
+  padding: 0;
+  width: 940px;
+}
+.servir-dialog::backdrop {
+  background: #17110dc9;
+}
+.servir-dialog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: min(760px, calc(100dvh - 32px));
+}
+.servir-dialog-close {
+  align-items: center;
+  background: #fffaf1;
+  border: 1px solid #b78d54;
+  border-radius: 50%;
+  color: var(--servir-gold);
+  display: flex;
+  height: 40px;
+  justify-content: center;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 40px;
+  z-index: 2;
+}
+.servir-dialog-media {
+  align-items: center;
+  background: var(--servir-photo);
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+  padding: 18px;
+  position: relative;
+}
+.servir-dialog-media img {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  width: 100%;
+}
+.servir-dialog-media > a {
+  align-items: center;
+  background: #fffaf1;
+  border: 1px solid #b78d54;
+  border-radius: 50%;
+  bottom: 12px;
+  color: var(--servir-gold);
+  display: flex;
+  height: 40px;
+  justify-content: center;
+  position: absolute;
+  right: 12px;
+  width: 40px;
+}
+.servir-dialog-info {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 54px 28px 28px;
+}
+.servir-dialog-info h2 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 7px 0 18px;
+  overflow-wrap: anywhere;
+}
+.servir-dialog-info > p {
+  color: #594837;
+  font-size: 1rem;
+  line-height: 1.75;
+  margin: 22px 0;
+  white-space: pre-line;
+}
+@media (max-width: 900px) {
+  .servir-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .servir-catalogo,
+  .servir-anchor {
+    scroll-margin-top: 92px;
+  }
+  .servir-conteudo {
+    padding-inline: 16px;
+  }
+  .servir-catalogo-heading {
+    min-height: 78px;
+  }
+  .servir-eyebrow {
+    font-size: 0.75rem;
+  }
+  .servir-catalogo-heading h2 {
+    font-size: 1.5rem;
+    max-width: 240px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+  }
+  .servir-campanha-label {
+    font-size: 0.8rem;
+    padding-left: 10px;
+  }
+  .servir-campanha-label svg {
+    display: none;
+  }
+  .servir-catalogo-corpo {
+    padding-block: 14px 32px;
+  }
+  /* Cinco categorias em duas linhas, sem faixa rolavel escondida. */
+  .servir-categorias {
+    gap: 6px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .servir-categorias button {
+    font-size: 0.875rem;
+    grid-column: span 2;
+  }
+  .servir-categorias button:nth-child(n+4) {
+    grid-column: span 3;
+  }
+  .servir-categorias svg {
+    display: none;
+  }
+  .servir-tools {
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 20px;
+  }
+  .servir-grid {
+    gap: 12px;
+  }
+  .servir-product-photo {
+    height: 204px;
+    padding: 8px;
+  }
+  .servir-product-photo img {
+    max-height: 188px;
+  }
+  .servir-discount {
+    font-size: 0.6rem;
+    left: 6px;
+    padding: 4px 5px;
+    top: 6px;
+  }
+  .servir-product-info {
+    gap: 8px;
+    padding: 12px;
+  }
+  .servir-product-info h4 {
+    font-size: 0.875rem;
+    min-height: 3.9em;
+  }
+  .servir-product-brand {
+    font-size: 0.75rem;
+  }
+  .servir-price strong {
+    font-size: 1.08rem;
+  }
+  .servir-whatsapp {
+    font-size: 0.875rem;
+    gap: 5px;
+    padding-inline: 6px;
+    background: #684327;
+    color: #fff;
+  }
+  .servir-details {
+    font-size: 0.875rem;
+    gap: 6px;
+  }
+  .servir-dialog {
+    max-height: calc(100dvh - 24px);
+    max-width: calc(100% - 24px);
+  }
+  .servir-dialog-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 0.34fr) minmax(0, 0.66fr);
+    height: min(900px, calc(100dvh - 24px));
+  }
+  .servir-dialog-media {
+    padding: 10px;
+  }
+  .servir-dialog-info {
+    padding: 22px 20px;
+  }
+  .servir-dialog-info h2 {
+    font-size: 1.25rem;
+  }
+}
+@media (max-width: 375px) {
+  .servir-product-info {
+    padding: 10px;
+  }
+  .servir-product-photo {
+    height: 180px;
+  }
+  .servir-product-photo img {
+    max-height: 164px;
+  }
+  .servir-price strong {
+    font-size: 1rem;
+  }
+  .servir-catalogo-heading h2 {
+    font-size: 1.42rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .servir-product,
+  .servir-categorias button,
+  .servir-details svg {
+    transition: none;
+  }
+}

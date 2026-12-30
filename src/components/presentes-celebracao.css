@@ -1,0 +1,38 @@
+/* Uma faixa editorial entre os produtos. Apenas a trilha rola lateralmente. */
+.presentes-celebracao {
+  border-block: 1px solid #b7c8bc;
+  grid-column: 1 / -1;
+  margin-block: 10px;
+  min-width: 0;
+  padding: 28px 0;
+}
+.presentes-heading { align-items: center; display: flex; gap: 16px; justify-content: space-between; margin-bottom: 22px; }
+.presentes-heading > div > span { color: #87601f; display: block; font-size: 0.75rem; font-weight: 750; margin-bottom: 7px; }
+.presentes-heading h3 { color: #173c2d; font-family: Georgia, "Times New Roman", serif; font-size: 2rem; font-weight: 500; line-height: 1.2; scroll-margin-top: 115px; }
+.presentes-enfeite { background: url("/campanhas/aniversario-natal/guirlanda.webp") center / 300px auto no-repeat; display: block; flex: 1; height: 50px; max-width: 300px; pointer-events: none; }
+.presentes-nav { display: flex; flex-shrink: 0; gap: 8px; }
+.presentes-nav button { align-items: center; background: #173d2e; border: 1px solid #173d2e; border-radius: 4px; color: #fff; display: flex; height: 44px; justify-content: center; width: 44px; }
+.presentes-nav button:hover:not(:disabled) { background: #285b45; }
+.presentes-nav button:disabled { background: #e0e5df; border-color: #c7d2c8; color: #7a877d; cursor: default; }
+.presentes-trilha { display: grid; gap: 18px; grid-auto-columns: calc((100% - 48px) / 3.25); grid-auto-flow: column; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; padding: 4px 2px 18px; scrollbar-color: #9b7b3f #dbe3da; scrollbar-width: thin; scroll-snap-type: x mandatory; }
+.presentes-trilha li { min-width: 0; scroll-snap-align: start; }
+.presente-abrir { background: #fff; border: 1px solid #c8d4c8; border-radius: 6px; color: #193d2e; display: flex; flex-direction: column; height: 100%; overflow: hidden; padding: 0; text-align: left; width: 100%; }
+.presente-abrir:hover { border-color: #98743c; }
+.presente-imagem { background: #10251c; display: block; height: 268px; padding: 16px; position: relative; width: 100%; }
+.presente-imagem img { display: block; height: 100%; object-fit: contain; width: 100%; }
+.presente-ampliar { align-items: center; background: #12271de8; border: 1px solid #a0834b; border-radius: 50%; bottom: 10px; color: #e3c580; display: flex; height: 30px; justify-content: center; position: absolute; right: 10px; width: 30px; }
+.presente-ampliar svg { font-size: 0.75rem; }
+.presente-info { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 16px; width: 100%; }
+.presente-marca { color: #5f6c63; font-size: 0.75rem; }
+.presente-nome { font-size: 0.94rem; font-weight: 650; line-height: 1.4; min-height: 2.8em; overflow-wrap: anywhere; }
+.presente-preco { display: flex; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 7px; }
+.presente-preco strong { color: #7a521c; font-size: 1.25rem; line-height: 1.3; }
+.presente-preco small { color: #5c685e; font-size: 0.78rem; line-height: 1.45; }
+@media (max-width: 900px) { .presentes-trilha { grid-auto-columns: calc((100% - 32px) / 2.2); } .presentes-enfeite { display: none; } }
+@media (max-width: 640px) {
+  .presentes-celebracao { padding-block: 24px; }
+  .presentes-heading h3 { font-size: 1.4rem; }
+  .presentes-heading > div > span { font-size: 0.7rem; }
+  .presentes-trilha { gap: 12px; grid-auto-columns: 82%; }
+  .presente-imagem { height: 248px; }
+}

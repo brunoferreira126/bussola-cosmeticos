@@ -1,0 +1,108 @@
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(33, 27, 23, 0.98);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(230, 184, 92, 0.3);
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 8px 24px;
+  min-height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-logo {
+  display: block;
+  width: 96px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+  max-height: 64px;
+}
+
+/* MENU DESKTOP */
+.header-nav {
+  display: flex;
+  gap: 34px;
+}
+
+.header-nav a {
+  color: #e9e9e3;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+/* HAMBURGER */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: #d9bf7c;
+  margin: 6px 0;
+  transition: 0.3s;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .header-nav {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    height: calc(100dvh - 80px);
+    background: #211b17;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .header-nav.open {
+    transform: translateX(0);
+  }
+
+  .header-nav a {
+    font-size: 1.3rem;
+  }
+}
+
+
+/* AJUSTE MENU MOBILE SEM OVERFLOW HORIZONTAL
+   O menu fechado deixa de ficar deslocado para fora da viewport, evitando
+   barra lateral no celular. Quando abre, ocupa a tela inteira normalmente. */
+@media (max-width: 768px) {
+  .header-nav {
+    opacity: 0;
+    pointer-events: none;
+    transform: none;
+    visibility: hidden;
+  }
+
+  .header-nav.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    visibility: visible;
+  }
+}
